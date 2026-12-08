@@ -2,13 +2,13 @@
 	import { onMount } from 'svelte';
 	import { MoonIcon, SunIcon } from 'phosphor-svelte';
 
-	const lightTheme = 'everforest-light';
-	const darkTheme = 'everforest-dark';
+	const lightTheme = 'light';
+	const darkTheme = 'dark';
 
-	let dark = $state(false);
+	let dark = $state(true);
 
 	onMount(() => {
-		dark = document.documentElement.dataset.theme === darkTheme;
+		dark = document.documentElement.dataset.theme !== lightTheme;
 	});
 
 	function toggleTheme() {
