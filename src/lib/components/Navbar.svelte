@@ -3,30 +3,54 @@
 	import AccountMenu from '#lib/components/AccountMenu.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import type { User } from '#lib/types/user.js';
+	import { ListIcon } from 'phosphor-svelte';
 
 	let { user }: { user?: User } = $props();
 
 	const homeHref = $derived(user ? resolve('/(authenticated)/home') : resolve('/(public)'));
 </script>
 
-<header class="border-b-2 border-base-300 bg-base-100">
-	<div class="navbar mx-auto max-w-400 gap-6 px-8 py-3">
-		<div class="navbar-start">
-			<a
-				class="flex min-h-11 link items-center text-xl font-bold tracking-wider link-hover underline-offset-6"
-				href={homeHref}
+<header class="navbar bg-base-100 shadow-sm">
+	<div class="navbar-start">
+		<nav class="dropdown" aria-label="Site">
+			<div tabindex="0" role="button" class="btn btn-circle btn-ghost" aria-label="Site menu">
+				<ListIcon class="size-5" aria-hidden="true" />
+			</div>
+			<ul
+				tabindex="-1"
+				class="dropdown-content menu z-1 mt-3 w-52 rounded-box bg-base-100 p-2 shadow"
 			>
-				julian-one
-			</a>
-		</div>
+				<li>
+					<a
+						href={resolve('/(public)/about')}
+						onclick={(event) => {
+							event.currentTarget.blur();
+						}}
+					>
+						About me
+					</a>
+				</li>
+				<li>
+					<a
+						href="{resolve('/(public)/about')}?tab=contact"
+						onclick={(event) => {
+							event.currentTarget.blur();
+						}}
+					>
+						Contact
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+	<div class="navbar-center">
+		<a class="btn btn-ghost text-xl" href={homeHref}>julian-one</a>
+	</div>
+	<div class="navbar-end">
 		{#if user}
-			<nav class="navbar-end" aria-label="Site">
-				<AccountMenu {user} />
-			</nav>
+			<AccountMenu {user} />
 		{:else}
-			<nav class="navbar-end" aria-label="Site">
-				<ThemeToggle />
-			</nav>
+			<ThemeToggle />
 		{/if}
 	</div>
 </header>
