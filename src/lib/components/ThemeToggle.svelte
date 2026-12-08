@@ -2,8 +2,8 @@
 	import { onMount } from 'svelte';
 	import { MoonIcon, SunIcon } from 'phosphor-svelte';
 
-	const lightTheme = 'everforest-light';
-	const darkTheme = 'everforest-dark';
+	const lightTheme = 'light';
+	const darkTheme = 'dark';
 
 	let dark = $state(false);
 
