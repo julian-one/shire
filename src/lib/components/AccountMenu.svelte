@@ -24,7 +24,7 @@
 			ToastStore.error('Sign out failed.', 'Please try again.');
 			return;
 		}
-		await goto(resolve('/(unauthenticated)/login'));
+		await goto(resolve('/(unauthenticated)/login'), { invalidateAll: true });
 	}
 </script>
 

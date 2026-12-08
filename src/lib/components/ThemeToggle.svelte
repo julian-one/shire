@@ -5,10 +5,10 @@
 	const lightTheme = 'light';
 	const darkTheme = 'dark';
 
-	let dark = $state(false);
+	let dark = $state(true);
 
 	onMount(() => {
-		dark = document.documentElement.dataset.theme === darkTheme;
+		dark = document.documentElement.dataset.theme !== lightTheme;
 	});
 
 	function toggleTheme() {

@@ -23,7 +23,7 @@
 		rejected = false;
 		try {
 			await auth.login(email, password);
-			await goto(resolve('/(authenticated)/home'));
+			await goto(resolve('/(authenticated)/home'), { invalidateAll: true });
 		} catch (error) {
 			const status = isAxiosError(error) ? error.response?.status : undefined;
 			rejected = status === 400 || status === 401;
@@ -51,7 +51,7 @@
 				<h1>Sign in</h1>
 			</legend>
 
-			<label class="label text-secondary" for="email">Email</label>
+			<label class="label" for="email">Email</label>
 			<div class="min-w-0">
 				<div class="peer validator input w-full input-lg">
 					<input
@@ -71,7 +71,7 @@
 				</p>
 			</div>
 
-			<label class="label text-secondary" for="password">Password</label>
+			<label class="label" for="password">Password</label>
 			<div class="min-w-0">
 				<div class="peer validator input w-full pe-1 input-lg">
 					<input

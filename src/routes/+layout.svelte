@@ -9,7 +9,14 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link href={favicon} rel="icon" />
+	<script>
+		try {
+			if (localStorage.getItem('theme') === 'light') {
+				document.documentElement.dataset.theme = 'light';
+			}
+		} catch {}
+	</script>
 </svelte:head>
 
 <div class="flex flex-col">
