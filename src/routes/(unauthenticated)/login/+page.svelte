@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { isAxiosError } from 'axios';
 	import AuthController from '#lib/controllers/auth.js';
 	import { ToastStore } from '#lib/stores/toasts.svelte.js';
 	import { AppleLogoIcon, EyeIcon, EyeSlashIcon } from 'phosphor-svelte';
@@ -24,14 +23,9 @@
 		try {
 			await auth.login(email, password);
 			await goto(resolve('/(authenticated)/home'), { invalidateAll: true });
-		} catch (error) {
-			const status = isAxiosError(error) ? error.response?.status : undefined;
-			rejected = status === 400 || status === 401;
-			if (rejected) {
-				ToastStore.error('Invalid email or password.', 'Check both and try again.');
-			} else {
-				ToastStore.error('Something went wrong.', 'Please try again in a moment.');
-			}
+		} catch {
+			rejected = true;
+			ToastStore.error('Could not sign in.', 'Check your email and password and try again.');
 		} finally {
 			submitting = false;
 		}
