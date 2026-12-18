@@ -5,7 +5,7 @@
 	import Navbar from '#lib/components/Navbar.svelte';
 	import Toasts from '#lib/components/Toasts.svelte';
 
-	let { data, children }: LayoutProps = $props();
+	let { children }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -13,7 +13,7 @@
 </svelte:head>
 
 <div>
-	<Navbar user={data.user} />
+	<Navbar />
 	<main id="content">
 		{@render children()}
 	</main>
