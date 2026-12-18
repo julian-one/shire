@@ -89,10 +89,6 @@
 
 <section
 	bind:this={region}
-	class={[
-		'toast toast-end inset-s-4 toast-top z-50 w-auto md:inset-s-auto md:w-100',
-		{ 'pointer-events-none bottom-4': ToastStore.expanded }
-	]}
 	aria-label="Notifications"
 	onmouseenter={() => {
 		ToastStore.hover(true);
@@ -103,47 +99,28 @@
 	{onfocusin}
 	{onfocusout}
 >
-	<div
-		id={stackId}
-		class={[
-			'grid w-full gap-2',
-			{ 'pointer-events-auto min-h-0 overflow-y-auto overscroll-contain': ToastStore.expanded }
-		]}
-		aria-live="polite"
-	>
+	<div id={stackId} aria-live="polite">
 		{#each ToastStore.toasts as toast, index (toast.id)}
 			{@const isError = toast.type === ToastType.Error}
 			<div
 				animate:flip={{ duration }}
 				transition:fly={{ y: -16, duration }}
-				class={[
-					'relative alert origin-top items-start gap-3 rounded-box border-0 alert-soft p-4 text-base motion-safe:transition-transform',
-					isError ? 'alert-error' : 'alert-success',
-					collapsed && index > 2 ? 'hidden' : 'flex',
-					{
-						'col-start-1 row-start-1': collapsed,
-						'z-30': collapsed && index === 0,
-						'z-20 translate-y-4 scale-95': collapsed && index === 1,
-						'z-10 translate-y-8 scale-90': collapsed && index === 2
-					}
-				]}
 				role={isError ? 'alert' : undefined}
 				inert={collapsed && index > 0}
 			>
 				{#if isError}
-					<WarningCircleIcon class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+					<WarningCircleIcon aria-hidden="true" />
 				{:else}
-					<CheckCircleIcon class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+					<CheckCircleIcon aria-hidden="true" />
 				{/if}
-				<p class="flex-1">
-					<strong class="font-bold">{toast.title}</strong>
+				<p>
+					<strong>{toast.title}</strong>
 					{#if toast.body}
 						{toast.body}
 					{/if}
 				</p>
 				{#if ToastStore.toasts.length > 1}
 					<button
-						class="btn btn-circle btn-ghost btn-xs after:absolute after:inset-0"
 						type="button"
 						aria-label="All notifications"
 						aria-expanded={ToastStore.expanded}
@@ -152,17 +129,10 @@
 							ToastStore.toggle();
 						}}
 					>
-						<CaretDownIcon
-							class={[
-								'size-4 motion-safe:transition-transform',
-								{ 'rotate-180': ToastStore.expanded }
-							]}
-							aria-hidden="true"
-						/>
+						<CaretDownIcon aria-hidden="true" />
 					</button>
 				{/if}
 				<button
-					class="btn relative btn-circle btn-ghost btn-xs"
 					type="button"
 					aria-label="Dismiss"
 					data-dismiss={toast.id}
@@ -170,7 +140,7 @@
 						dismiss(toast.id);
 					}}
 				>
-					<XIcon class="size-4" aria-hidden="true" />
+					<XIcon aria-hidden="true" />
 				</button>
 			</div>
 		{/each}
