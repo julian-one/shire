@@ -1,0 +1,235 @@
+/* julian-one.com components. Controls and frames are outlines that fill only when touched; drawings follow the comb rule (amber filled, empty outlined). */
+
+:root {
+  color-scheme: dark;   /* the system is dark only: tell the browser, so scrollbars and form controls match */
+  /* The type styles the components use, as font shorthands. Mirrored from tokens.json type.groups: change both together. */
+  --type-body: 400 1rem/1.75rem var(--font-mono);
+  --type-heading-sm: 500 1.125rem/1.75rem var(--font-mono);
+  --type-label: 700 .875rem/1.5rem var(--font-mono);
+  --type-small: 400 .875rem/1.5rem var(--font-mono);
+  --type-caption: 500 .75rem/1.25rem var(--font-mono);
+}
+
+/* Selection in amber */
+::selection { background:var(--accent); color:var(--on-accent); }
+
+/* Focus: one ring for everything that can take focus */
+.btn:focus-visible, .link:focus-visible, .nav__site:focus-visible, .nav__link:focus-visible, .footer__link:focus-visible, .field__input:focus-visible,
+.btn.is-focus, .link.is-focus, .nav__link.is-focus, .field__input.is-focus { outline:var(--focus-width) solid var(--accent); outline-offset:var(--focus-offset); }
+.link:focus-visible, .link.is-focus, .nav__site:focus-visible, .nav__link:focus-visible, .nav__link.is-focus, .footer__link:focus-visible,
+.field__input:focus-visible, .field__input.is-focus { border-radius:var(--radius-sm); }
+
+/* Page: one centered column */
+.page { box-sizing:content-box; max-width:var(--measure-page); margin-inline:auto; padding-inline:var(--space-6); font:var(--type-body); color:var(--ink); }
+.page p { max-width:var(--measure-text); }
+/* Stack: even space-6 gaps between the blocks of a page */
+.stack > * { margin-block:0; }
+.stack > * + * { margin-top:var(--space-6); }
+/* Skip link: the first thing in the page; hidden until it takes focus, then a filled amber tab */
+.skip-link { position:absolute; top:var(--space-4); left:var(--space-4); z-index:1; padding:var(--space-1) var(--space-3); border-radius:var(--radius);
+  background:var(--accent); color:var(--on-accent); font:var(--type-label); text-decoration:none; }
+.skip-link:not(:focus):not(.is-focus) { width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Button */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); box-sizing:border-box; margin:0;
+  font:var(--type-label); white-space:nowrap; text-decoration:none;
+  padding:var(--space-1) var(--space-4); border:var(--stroke) solid var(--ink); border-radius:var(--radius);
+  background:transparent; color:var(--ink); cursor:pointer; }
+.btn--primary { border-color:var(--accent); color:var(--accent); }
+.btn.is-hover { background:var(--ink); color:var(--bg); }
+.btn--primary.is-hover { background:var(--accent); color:var(--on-accent); box-shadow:var(--glow); }
+.btn--primary.is-hover.is-focus { outline-color:var(--ink); }
+.btn:active { background:var(--muted); border-color:var(--muted); color:var(--bg); }
+.btn--primary:active { background:var(--accent); border-color:var(--accent); color:var(--on-accent); box-shadow:none; }
+.btn:disabled, .btn[aria-disabled="true"] { border-style:dashed; border-color:var(--muted); color:var(--muted); background:transparent; box-shadow:none; cursor:not-allowed; }
+
+/* Icon: Phosphor Bold, inline, 1rem (16px); it follows the text color */
+.icon { display:inline-block; flex:none; width:1rem; height:1rem; vertical-align:-.125rem; fill:currentColor; }
+
+/* Link */
+.link { color:var(--ink); text-decoration:none; border-bottom:var(--stroke) solid var(--accent); }
+.link.is-hover { color:var(--accent); }
+
+/* Nav */
+.nav { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-4); font:var(--type-small); color:var(--ink); }
+.nav__site { display:inline-flex; align-items:center; gap:1px; font-weight:700; margin-right:auto; color:var(--ink); text-decoration:none; }
+.nav__mark { display:block; width:1.5rem; height:1.5rem; margin:.2rem -.15rem 0; }   /* the mark stands in for the o of julian-one */
+.nav__link { color:var(--ink); text-decoration:underline transparent; text-decoration-thickness:var(--stroke); text-underline-offset:var(--space-1); }
+.nav__link.is-hover { text-decoration-color:var(--accent); }
+.nav__link[aria-current="page"] { color:var(--accent); text-decoration-color:var(--accent); }
+
+/* Project: one piece of work, with its hexagon cell; the featured one is amber and drips, like the center of the logo */
+.projects { display:grid; gap:var(--space-6); max-width:var(--measure-text); margin:0; padding:0; list-style:none; font:var(--type-body); }
+.project { display:grid; grid-template-columns:2.5rem 1fr; gap:var(--space-4); align-items:start; font:var(--type-body); color:var(--ink); }
+.project__cell { display:block; width:2.5rem; height:2.5rem; fill:none; stroke:var(--ink); stroke-width:7.1px; stroke-linejoin:round; }   /* the logo's heavy outline, in the drawing's own units */
+.project--featured .project__cell { fill:var(--accent); stroke:none; filter:drop-shadow(var(--glow-cell)); }
+.project__title { margin:0; font:var(--type-heading-sm); }
+.project__text { margin:var(--space-1) 0 var(--space-2); }
+
+/* Portrait: an amber-toned photo cut to a soft-cornered hexagon, like one cell of the logo; no outline */
+.portrait { position:relative; flex:none; width:10rem; aspect-ratio:1; margin:0; }
+.portrait--lg { width:15rem; }
+.portrait__photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; clip-path:polygon(37.0% 7.5%, 43.5% 4.7%, 50.0% 3.7%, 56.5% 4.7%, 63.0% 7.5%, 80.3% 17.5%, 86.0% 21.7%, 90.1% 26.9%, 92.5% 33.0%, 93.3% 40.0%, 93.3% 60.0%, 92.5% 67.0%, 90.1% 73.1%, 86.0% 78.3%, 80.3% 82.5%, 63.0% 92.5%, 56.5% 95.3%, 50.0% 96.2%, 43.5% 95.3%, 37.0% 92.5%, 19.7% 82.5%, 14.0% 78.3%, 9.9% 73.1%, 7.5% 67.0%, 6.7% 60.0%, 6.7% 40.0%, 7.5% 33.0%, 9.9% 26.9%, 14.0% 21.7%, 19.7% 17.5%);   /* a hexagon with softened corners */ }
+
+/* Footer: a divider and the links out, centered */
+.footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:var(--space-2) var(--space-6); margin-top:var(--space-8); padding-block:var(--space-6);
+  border-top:var(--stroke) solid var(--line); font:var(--type-small); color:var(--muted); }
+.footer__links { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-2) var(--space-6); margin:0; padding:0; list-style:none; }
+.footer__link { display:inline-flex; align-items:center; gap:var(--space-2); color:var(--ink); text-decoration:underline transparent; text-decoration-thickness:var(--stroke); text-underline-offset:var(--space-1); }
+.footer__link.is-hover { text-decoration-color:var(--accent); }
+
+/* Card: the title sits in a gap in the top edge, lifted by the padding plus half its line, on a patch of the ground color */
+.card { --card-pad:var(--space-4); --card-title-line:1.75rem; box-sizing:border-box; max-width:var(--measure-text); margin-top:calc(var(--card-title-line) / 2);
+  border:var(--stroke) solid var(--ink); border-radius:var(--radius); padding:var(--card-pad); font:var(--type-body); color:var(--ink); }
+.card__title { display:block; width:fit-content; margin:calc(-1 * (var(--card-pad) + var(--card-title-line) / 2)) 0 var(--space-2) calc(-1 * var(--space-1)); padding:0 var(--space-1);   /* the patch starts where the corner's curve ends */
+  background:var(--bg); font:var(--type-heading-sm); }
+.card > p { margin:0; }
+.card > p + p { margin-top:var(--space-3); }
+
+/* Prose: running text. Wrap an article in it and plain HTML takes the type scale. */
+.prose { max-width:var(--measure-text); font:var(--type-body); color:var(--ink); }
+.prose > * { margin:0; }
+.prose > * + * { margin-top:var(--space-4); }
+.prose h2 { font-size:1.75rem; line-height:2.25rem; font-weight:700; }           /* heading-lg */
+.prose h3 { font:var(--type-heading-sm); }
+.prose h4 { font-weight:700; }                                                    /* body-strong */
+.prose > * + h2 { margin-top:var(--space-8); }
+.prose > * + h3, .prose > * + h4 { margin-top:var(--space-6); }
+.prose strong { font-weight:700; }
+.prose em { font-style:italic; }
+.prose a { color:var(--ink); text-decoration:none; border-bottom:var(--stroke) solid var(--accent); }
+.prose a:focus-visible { outline:var(--focus-width) solid var(--accent); outline-offset:var(--focus-offset); border-radius:var(--radius-sm); border-bottom-color:transparent; }
+.prose ul, .prose ol { padding:0; list-style:none; }
+.prose li { position:relative; padding-left:3ch; }
+.prose li + li { margin-top:var(--space-1); }
+/* a bullet is a tiny live cell */
+.prose ul > li::before { content:""; position:absolute; left:1ch; top:.6875rem; width:.375rem; height:.375rem; border-radius:1px; background:var(--ink); }   /* 1px: a larger radius would round a cell this small into a dot */
+.prose ol { counter-reset:item; }
+.prose ol > li::before { counter-increment:item; content:counter(item) "."; position:absolute; left:0; width:2ch; text-align:right; color:var(--muted); }
+.prose blockquote { padding-left:3ch; font-style:italic; color:var(--muted); }
+.prose hr { height:0; border:0; border-top:var(--stroke) solid var(--line); margin-block:var(--space-8); }
+.prose code { padding:0 .25ch; border:1px solid var(--muted); border-radius:var(--radius-sm); }
+.prose pre { padding:var(--space-4); border:var(--stroke) solid var(--ink); border-radius:var(--radius); font:var(--type-small); white-space:pre; overflow-x:auto; tab-size:2; }
+.prose pre code { padding:0; border:0; }
+.prose pre .comment { color:var(--muted); }
+.prose pre:focus-visible { outline:var(--focus-width) solid var(--accent); outline-offset:calc(-1 * var(--stroke)); border-color:transparent; }
+
+/* Field */
+.field { display:block; font-family:var(--font-mono); }
+.field__label { display:block; margin-bottom:var(--space-1); font:var(--type-caption); color:var(--muted); }
+.field__input { display:block; box-sizing:border-box; width:100%; margin:0; padding:var(--space-1) 0; border:0; border-bottom:var(--stroke) solid var(--ink); border-radius:0;
+  background:transparent; color:var(--ink); caret-color:var(--accent); font:var(--type-body); }
+.field__input::placeholder { color:var(--muted); opacity:1; }
+.field__input:focus-visible, .field__input.is-focus { border-bottom-color:transparent; }   /* the ring replaces the line */
+.field__input:disabled { border-bottom-style:dashed; border-bottom-color:var(--muted); color:var(--muted); cursor:not-allowed; }
+textarea.field__input { min-height:7rem; resize:vertical; }
+.field__message { display:block; margin-top:var(--space-1); font:var(--type-caption); color:var(--muted); }
+.field__message .icon { margin-right:var(--space-1); }
+/* an error keeps its red line even while focused; the ring shows the focus */
+.field--error .field__input { border-bottom-color:var(--error); }
+.field--error .field__input:focus-visible, .field--error .field__input.is-focus { border-bottom-color:transparent; }
+.field--error .field__message { color:var(--error); }
+
+/* Notice */
+.notice { box-sizing:border-box; max-width:var(--measure-text); border:var(--stroke) solid var(--ink); border-radius:var(--radius); padding:var(--space-3) var(--space-4);
+  font:var(--type-small); color:var(--ink); }
+.notice__label { font:var(--type-label); margin-right:var(--space-2); }
+.notice__label .icon { margin-right:var(--space-1); }
+.notice--error { border-color:var(--error); } .notice--error .notice__label { color:var(--error); }
+.notice--success { border-color:var(--success); } .notice--success .notice__label { color:var(--success); }
+
+/* Board */
+.board { box-sizing:border-box; border:var(--stroke) solid var(--ink); border-radius:var(--radius); padding:var(--space-3); }
+.board svg { display:block; width:100%; height:auto; }
+.board__grid { stroke:var(--line); stroke-width:1; fill:none; }   /* 1 unit of the SVG's own grid, not a CSS pixel */
+.board__cell { fill:var(--ink); rx:2px; }   /* the game's cells stay square: only a hair of rounding */
+.board__cell--new { fill:var(--accent); filter:drop-shadow(var(--glow-cell)); }
+.board__controls { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); margin-top:var(--space-3); }
+.statusline { display:flex; flex-wrap:wrap; margin:0; padding:0; list-style:none; font:var(--type-caption); color:var(--muted); }
+.statusline > * + *::before { content:"\00B7"; content:"\00B7" / ""; margin:0 var(--space-2); }
+
+/* NotFound: the words beside a honeycomb with one cell missing */
+.notfound { display:grid; grid-template-columns:1fr minmax(0, 22rem); align-items:center; gap:var(--space-6); }
+.notfound__words { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-4); }
+.notfound__words > * { margin:0; }
+.notfound__number { font-size:3.5rem; line-height:4rem; font-weight:700; color:var(--muted); }   /* display size */
+.notfound__picture { position:relative; }
+.notfound__bee { position:absolute; left:20%; top:21%; width:40%; height:auto; }   /* the builder bee, beside the missing cell */
+.honeycomb { display:block; width:100%; height:auto; fill:none; stroke:var(--line); stroke-width:var(--stroke); stroke-linejoin:round; }
+.honeycomb path { vector-effect:non-scaling-stroke; }
+.honeycomb .honeycomb__ring { vector-effect:none; }   /* the ring takes the logo's heavy outline, which scales with the drawing */
+.honeycomb__ring { stroke:var(--ink); }
+.honeycomb__gone { stroke:var(--muted); stroke-dasharray:3 3; }
+.honeycomb__lit { fill:var(--accent); stroke:var(--accent); filter:drop-shadow(var(--glow-cell)); }
+
+/* Hover fills only where there is a pointer that can hover, so they never stick after a tap */
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not([aria-disabled="true"]):not(:active) { background:var(--ink); color:var(--bg); }
+  .btn--primary:hover:not(:disabled):not([aria-disabled="true"]):not(:active) { background:var(--accent); color:var(--on-accent); box-shadow:var(--glow); }
+  .btn--primary:focus-visible:hover { outline-color:var(--ink); }   /* an amber ring would vanish against the amber fill */
+  .link:hover, .prose a:hover { color:var(--accent); }
+  .nav__link:hover, .footer__link:hover { text-decoration-color:var(--accent); }
+}
+
+/* Touch: every control is at least 44px (2.75rem) tall */
+@media (pointer: coarse) {
+  .btn, .field__input { min-height:2.75rem; }
+  .nav__site, .nav__link, .footer__link { padding-block:calc((2.75rem - 1.5rem) / 2); }
+}
+
+/* The one breakpoint: below 40rem the two largest type styles step down and the gutters tighten */
+@media (max-width: 40rem) {
+  .page { padding-inline:var(--space-4); }
+  .display { font-size:1.75rem; line-height:2.25rem; }
+  .title { font-size:1.375rem; line-height:2rem; }
+  .notfound { grid-template-columns:1fr; }
+  .notfound__number { font-size:1.75rem; line-height:2.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* color only, linear, time-fast: things switch, they do not slide. Focus rings are never transitioned. */
+  .btn, .link, .prose a, .nav__link, .footer__link { transition:background-color var(--time-fast) linear, color var(--time-fast) linear, border-color var(--time-fast) linear, text-decoration-color var(--time-fast) linear, box-shadow var(--time-fast) linear; }
+  .field__input { transition:border-color var(--time-fast) linear; }
+}
+
+/* Focus replaces a shape's own line, so nothing is ever drawn twice: a framed shape takes the ring on its own edge, and a link or a field drops its underline */
+.btn:focus-visible, .btn.is-focus { border-color:transparent; outline-offset:calc(-1 * var(--stroke)); }
+.link:focus-visible, .link.is-focus { border-bottom-color:transparent; }
+.nav__link:focus-visible, .nav__link.is-focus, .nav__link[aria-current="page"]:focus-visible, .nav__link[aria-current="page"].is-focus, .nav__link:focus-visible:hover,
+.footer__link:focus-visible, .footer__link:focus-visible:hover { text-decoration-color:transparent; }
+
+/* Button, busy: the action is under way. The label says so ("Sending"); nothing spins. */
+.btn[aria-busy="true"] { border-style:solid; border-color:var(--muted); color:var(--muted); background:transparent; box-shadow:none; cursor:progress; pointer-events:none; }
+
+/* Empty: a place with nothing in it yet. The bee, one line, one way on. */
+.empty { display:grid; justify-items:center; gap:var(--space-3); padding-block:var(--space-8); text-align:center; font:var(--type-body); color:var(--ink); }
+.empty > * { margin:0; }
+.empty__bee { width:6rem; height:auto; }
+.empty__title { font:var(--type-heading-sm); }
+.empty__text { max-width:44ch; color:var(--muted); }
+
+/* Prose: tables and figures */
+.prose table { border-collapse:collapse; font:var(--type-small); }
+.prose th, .prose td { padding:var(--space-2) var(--space-6) var(--space-2) 0; text-align:left; vertical-align:top; border-bottom:var(--stroke) solid var(--line); }
+.prose th { font-weight:700; border-bottom-color:var(--ink); }
+.prose th:last-child, .prose td:last-child { padding-right:0; }
+.prose .num { text-align:right; }
+.prose figure { margin-inline:0; }
+.prose figure > img { display:block; max-width:100%; height:auto; border-radius:var(--radius); }
+.prose figcaption { margin-top:var(--space-2); font:var(--type-caption); color:var(--muted); }
+
+/* Page patterns: the portrait beside the opening text, and a form */
+.intro { display:grid; grid-template-columns:auto 1fr; gap:var(--space-8); align-items:center; }
+.form { display:grid; gap:var(--space-6); max-width:28rem; }
+.form__actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
+.sent { display:grid; justify-items:start; gap:var(--space-4); }
+.sent__bee { width:7rem; height:auto; }
+@media (max-width:40rem) { .intro { grid-template-columns:1fr; gap:var(--space-6); } }
+
+/* Print: dark ink on white paper. The site is dark only on screens. */
+@media print {
+  :root { --bg:#fff; --ink:#1d1b18; --muted:#5c564e; --line:#c9c3b8; --accent:#1d1b18; --on-accent:#fff; --glow:none; --glow-cell:none; color-scheme:light; }
+  .nav__link, .footer, .board__controls, .skip-link { display:none; }
+  .btn { border-color:var(--ink); color:var(--ink); }
+}
+

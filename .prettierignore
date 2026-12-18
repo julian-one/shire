@@ -7,3 +7,7 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+# Copied verbatim from the julian-one.com design system
+/src/lib/styles/tokens.css
+/src/lib/styles/bundle.css

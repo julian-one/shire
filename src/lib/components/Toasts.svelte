@@ -1,13 +1,8 @@
 <script lang="ts">
 	import { ToastStore, ToastType } from '#lib/stores/toasts.svelte.js';
 	import { tick } from 'svelte';
-	import { flip } from 'svelte/animate';
-	import { prefersReducedMotion } from 'svelte/motion';
-	import { fly } from 'svelte/transition';
-	import { CaretDownIcon, CheckCircleIcon, WarningCircleIcon, XIcon } from 'phosphor-svelte';
 
 	const stackId = $props.id();
-	const duration = $derived(prefersReducedMotion.current ? 0 : 200);
 	const collapsed = $derived(!ToastStore.expanded);
 
 	let region: HTMLElement | undefined;
@@ -88,6 +83,7 @@
 />
 
 <section
+	class="toasts"
 	bind:this={region}
 	aria-label="Notifications"
 	onmouseenter={() => {
@@ -99,50 +95,107 @@
 	{onfocusin}
 	{onfocusout}
 >
-	<div id={stackId} aria-live="polite">
+	<div class="toasts__stack" id={stackId} aria-live="polite">
 		{#each ToastStore.toasts as toast, index (toast.id)}
 			{@const isError = toast.type === ToastType.Error}
 			<div
-				animate:flip={{ duration }}
-				transition:fly={{ y: -16, duration }}
+				class="notice toast"
+				class:notice--error={isError}
+				class:notice--success={!isError}
 				role={isError ? 'alert' : undefined}
-				inert={collapsed && index > 0}
+				hidden={collapsed && index > 0}
 			>
-				{#if isError}
-					<WarningCircleIcon aria-hidden="true" />
-				{:else}
-					<CheckCircleIcon aria-hidden="true" />
-				{/if}
-				<p>
-					<strong>{toast.title}</strong>
+				<p class="toast__text">
+					<strong class="notice__label">
+						{#if isError}
+							<svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+								<path
+									d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"
+								/>
+							</svg>
+						{:else}
+							<svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+								<path
+									d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"
+								/>
+							</svg>
+						{/if}
+						{toast.title}
+					</strong>
 					{#if toast.body}
 						{toast.body}
 					{/if}
 				</p>
-				{#if ToastStore.toasts.length > 1}
+				<div class="toast__actions">
+					{#if ToastStore.toasts.length > 1}
+						<button
+							class="btn"
+							type="button"
+							aria-expanded={ToastStore.expanded}
+							aria-controls={stackId}
+							onclick={() => {
+								ToastStore.toggle();
+							}}
+						>
+							<svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+								<path
+									d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"
+								/>
+							</svg>
+							All {ToastStore.toasts.length}
+						</button>
+					{/if}
 					<button
+						class="btn"
 						type="button"
-						aria-label="All notifications"
-						aria-expanded={ToastStore.expanded}
-						aria-controls={stackId}
+						data-dismiss={toast.id}
 						onclick={() => {
-							ToastStore.toggle();
+							dismiss(toast.id);
 						}}
 					>
-						<CaretDownIcon aria-hidden="true" />
+						Dismiss
 					</button>
-				{/if}
-				<button
-					type="button"
-					aria-label="Dismiss"
-					data-dismiss={toast.id}
-					onclick={() => {
-						dismiss(toast.id);
-					}}
-				>
-					<XIcon aria-hidden="true" />
-				</button>
+				</div>
 			</div>
 		{/each}
 	</div>
 </section>
+
+<style>
+	/* Notices that sit over the page, in the top right corner. They appear and go; nothing slides. */
+	.toasts {
+		position: fixed;
+		z-index: 2;
+		top: var(--space-4);
+		right: var(--space-4);
+		left: var(--space-4);
+		display: flex;
+		justify-content: flex-end;
+		pointer-events: none;
+	}
+	.toasts__stack {
+		display: grid;
+		gap: var(--space-3);
+		width: 100%;
+		max-width: 28rem;
+	}
+	/* A toast lies over other content, so unlike a Notice in the page it carries the ground color. */
+	.toast {
+		display: grid;
+		gap: var(--space-3);
+		background: var(--bg);
+		pointer-events: auto;
+	}
+	.toast[hidden] {
+		display: none;
+	}
+	.toast__text {
+		margin: 0;
+	}
+	.toast__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--space-3);
+	}
+</style>

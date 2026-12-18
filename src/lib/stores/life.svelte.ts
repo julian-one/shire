@@ -6,7 +6,7 @@ import { Canvas, Simulation } from '@julianone/gol';
 const cellSize = 10;
 
 // While running, the simulation shows one generation every this many milliseconds.
-const intervalMs = 100;
+const intervalMs = 500;
 
 class LifeStore {
 	running = $state(true);

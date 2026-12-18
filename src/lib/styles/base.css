@@ -1,0 +1,152 @@
+/* Comic Code, served from static/fonts as WOFF2. The design system's tokens.css declares the
+   same six faces as desktop OTFs; they are declared here instead, with the site's addresses. */
+@font-face {
+	font-family: 'Comic Code';
+	src: url('/fonts/ComicCode-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Comic Code';
+	src: url('/fonts/ComicCode-Italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Comic Code';
+	src: url('/fonts/ComicCode-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Comic Code';
+	src: url('/fonts/ComicCode-MediumItalic.woff2') format('woff2');
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Comic Code';
+	src: url('/fonts/ComicCode-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Comic Code';
+	src: url('/fonts/ComicCode-BoldItalic.woff2') format('woff2');
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* The page ground and the reset every page needs. */
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--font-mono);
+}
+h1,
+h2,
+h3 {
+	margin: 0;
+}
+
+/* Read by screen readers, not drawn. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The honeycomb behind a drawing, on the home page and the error page.
+   comb-stage holds the page and fades its top and bottom edges.
+   comb-fade lays the ground color over the comb along all four edges.
+   comb-field is the comb itself, placed so its cells line up with the drawing's. */
+.comb-stage {
+	position: relative;
+	flex: 1 0 auto;
+	mask-image: linear-gradient(
+		to bottom,
+		transparent 0,
+		#000 1.5rem,
+		#000 calc(100% - 3rem),
+		transparent 100%
+	);
+}
+.comb-fade {
+	--side: min(10rem, 14vw);
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(
+			to bottom,
+			rgb(29 27 24 / 1) 0,
+			rgb(29 27 24 / 0.92) calc(15rem * 0.12),
+			rgb(29 27 24 / 0.75) calc(15rem * 0.28),
+			rgb(29 27 24 / 0.5) calc(15rem * 0.48),
+			rgb(29 27 24 / 0.25) calc(15rem * 0.68),
+			rgb(29 27 24 / 0.08) calc(15rem * 0.86),
+			rgb(29 27 24 / 0) 15rem
+		),
+		linear-gradient(
+			to top,
+			rgb(29 27 24 / 1) 0,
+			rgb(29 27 24 / 0.92) calc(12rem * 0.12),
+			rgb(29 27 24 / 0.75) calc(12rem * 0.28),
+			rgb(29 27 24 / 0.5) calc(12rem * 0.48),
+			rgb(29 27 24 / 0.25) calc(12rem * 0.68),
+			rgb(29 27 24 / 0.08) calc(12rem * 0.86),
+			rgb(29 27 24 / 0) 12rem
+		),
+		linear-gradient(
+			to right,
+			rgb(29 27 24 / 1) 0,
+			rgb(29 27 24 / 0.92) calc(var(--side) * 0.12),
+			rgb(29 27 24 / 0.75) calc(var(--side) * 0.28),
+			rgb(29 27 24 / 0.5) calc(var(--side) * 0.48),
+			rgb(29 27 24 / 0.25) calc(var(--side) * 0.68),
+			rgb(29 27 24 / 0.08) calc(var(--side) * 0.86),
+			rgb(29 27 24 / 0) var(--side)
+		),
+		linear-gradient(
+			to left,
+			rgb(29 27 24 / 1) 0,
+			rgb(29 27 24 / 0.92) calc(var(--side) * 0.12),
+			rgb(29 27 24 / 0.75) calc(var(--side) * 0.28),
+			rgb(29 27 24 / 0.5) calc(var(--side) * 0.48),
+			rgb(29 27 24 / 0.25) calc(var(--side) * 0.68),
+			rgb(29 27 24 / 0.08) calc(var(--side) * 0.86),
+			rgb(29 27 24 / 0) var(--side)
+		);
+}
+.comb-field {
+	position: absolute;
+	z-index: -2;
+	left: -62.19%;
+	top: -137.5%;
+	width: 266.51%;
+	pointer-events: none;
+}
+/* The comb drawing: a square that fades out toward its edge. */
+.comb {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	mask-image: radial-gradient(
+		circle closest-side,
+		#000 0%,
+		#000 16%,
+		rgb(0 0 0 / 0.5) 52%,
+		transparent 100%
+	);
+}

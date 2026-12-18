@@ -35,14 +35,3 @@
 
 - Every view must work on phone, tablet, and desktop.
 
-## Accessibility
-
-- Meet WCAG AA contrast in both themes (4.5:1 text, 3:1 large text and UI elements).
-- Don't fade text with opacity; use a muted color token that passes AA.
-- Don't rely on color alone for state; add an icon, label, or underline.
-
-## Iconography
-
-- Icons come from `phosphor-svelte` (`GearIcon`), never inline `<svg>`.
-- Color with `currentColor`, and keep the default weight.
-- Icons are decorative: add `aria-hidden="true"` and label the control.
