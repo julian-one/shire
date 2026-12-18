@@ -1,4 +1,4 @@
-.PHONY: build dev preview test verify image
+.PHONY: build dev preview test verify image clean
 
 MORIA_URL = http://localhost:8000
 
@@ -21,3 +21,7 @@ verify:
 
 image:
 	@docker build -t julianone/shire .
+
+clean:
+	@rm -rf node_modules package-lock.json
+	@npm install
