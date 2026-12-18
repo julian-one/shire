@@ -27,30 +27,14 @@
 					<p class="notfound__number">{page.status}</p>
 					<h1 class="title">{title}</h1>
 					<p>{message}</p>
-					<div class="actions">
-						<a class="btn btn--primary" href={homeHref}>
-							Go home
-							<svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
-								<path
-									d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"
-								/>
-							</svg>
-						</a>
-						<button
-							class="btn"
-							type="button"
-							onclick={() => {
-								history.back();
-							}}
-						>
-							<svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
-								<path
-									d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"
-								/>
-							</svg>
-							Go back
-						</button>
-					</div>
+					<a class="btn btn--primary" href={homeHref}>
+						Go home
+						<svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
+							<path
+								d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"
+							/>
+						</svg>
+					</a>
 				</div>
 				<div class="notfound__picture">
 					<div class="comb-field">
@@ -99,11 +83,6 @@
 <style>
 	.stage {
 		padding-block: var(--space-8);
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-4);
 	}
 	/* The ring takes the logo's heavy outline. */
 	.ring {
