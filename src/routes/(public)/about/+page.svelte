@@ -55,47 +55,29 @@
 	<title>About · julian-one</title>
 </svelte:head>
 
-<div class="flex flex-col gap-10">
-	<div class="flex max-w-220 flex-col gap-3">
-		<p class="text-sm tracking-wider text-secondary uppercase">About</p>
-		<h1 class="text-5xl leading-none font-bold tracking-tighter wrap-anywhere md:text-6xl">
+<div>
+	<div>
+		<p>About</p>
+		<h1>
 			A
-			<button
-				type="button"
-				class="tooltip tooltip-bottom cursor-help rounded-sm italic after:bg-secondary"
-			>
+			<button type="button">
 				bit
-				<span
-					class="tooltip-content border-2 border-secondary bg-base-100 px-1.5 py-0.5 text-sm font-normal tracking-normal text-secondary not-italic"
-					aria-hidden="true"
-				>
-					<span class="flex items-center gap-1.5">
+				<span aria-hidden="true">
+					<span>
 						Pun intended
-						<SmileyIcon class="size-4.5 shrink-0" aria-hidden="true" />
+						<SmileyIcon aria-hidden="true" />
 					</span>
 				</span>
 			</button>
 			about me.
 		</h1>
 	</div>
-	<div
-		role="tablist"
-		tabindex="-1"
-		aria-label="About sections"
-		class="tabs-border -me-8 tabs flex-nowrap overflow-x-auto border-b-2 border-base-300 pe-8 md:me-0 md:flex-wrap md:overflow-visible md:pe-0"
-		onkeydown={onTabKey}
-	>
+	<div role="tablist" tabindex="-1" aria-label="About sections" onkeydown={onTabKey}>
 		{#each tabs as tab (tab.id)}
 			<button
 				type="button"
 				role="tab"
 				id="tab-{tab.id}"
-				class={[
-					'tab shrink-0 text-base font-bold whitespace-nowrap',
-					selected === tab.id
-						? 'tab-active before:border-base-content before:bg-base-content'
-						: 'text-secondary! underline-offset-6 hover:underline'
-				]}
 				aria-selected={selected === tab.id}
 				aria-controls="panel-{tab.id}"
 				tabindex={selected === tab.id ? 0 : -1}
@@ -107,12 +89,7 @@
 			</button>
 		{/each}
 	</div>
-	<div
-		id="panel-{selected}"
-		role="tabpanel"
-		aria-labelledby="tab-{selected}"
-		class="flex flex-col gap-6"
-	>
+	<div id="panel-{selected}" role="tabpanel" aria-labelledby="tab-{selected}">
 		{#if selected === 'experience'}
 			<Experience />
 		{:else if selected === 'technologies'}

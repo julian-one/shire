@@ -34,8 +34,6 @@
 ## Responsiveness
 
 - Every view must work on phone, tablet, and desktop.
-- Build mobile-first: phone is unprefixed, tablet is `md:`, desktop is `lg:`.
-- Use only Tailwind and daisyUI responsive classes. No custom media queries.
 
 ## Accessibility
 
@@ -43,15 +41,8 @@
 - Don't fade text with opacity; use a muted color token that passes AA.
 - Don't rely on color alone for state; add an icon, label, or underline.
 
-## Consistency
-
-- Use a daisyUI component (`btn`, `card`, `menu`, etc.) before raw Tailwind utilities.
-- Use daisyUI color tokens (`primary`, `base-100`, etc.), never hard-coded colors.
-- No custom classes, `<style>` blocks, or arbitrary values (`w-[137px]`). Global CSS is only for theme config and fonts.
-- When the same classes repeat, extract a Svelte component instead of a custom class.
-
 ## Iconography
 
 - Icons come from `phosphor-svelte` (`GearIcon`), never inline `<svg>`.
-- Size with Tailwind classes, color with `currentColor`, and keep the default weight.
+- Color with `currentColor`, and keep the default weight.
 - Icons are decorative: add `aria-hidden="true"` and label the control.

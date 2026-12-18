@@ -1,5 +1,4 @@
 <script lang="ts">
-	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 	import Footer from '#lib/components/Footer.svelte';
@@ -11,18 +10,11 @@
 
 <svelte:head>
 	<link href={favicon} rel="icon" />
-	<script>
-		try {
-			if (localStorage.getItem('theme') === 'light') {
-				document.documentElement.dataset.theme = 'light';
-			}
-		} catch {}
-	</script>
 </svelte:head>
 
-<div class="flex min-h-dvh flex-col">
+<div>
 	<Navbar user={data.user} />
-	<main id="content" class="mx-auto flex w-full grow flex-col p-8">
+	<main id="content">
 		{@render children()}
 	</main>
 	<Footer />

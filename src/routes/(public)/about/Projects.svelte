@@ -24,7 +24,7 @@
 		year: number;
 		icon: typeof CodeIcon;
 		tag?: string;
-		builtWith: { name: string; logo: string; lift?: string; wide?: boolean }[];
+		builtWith: { name: string; logo: string; wide?: boolean }[];
 		github?: string;
 	};
 
@@ -43,7 +43,7 @@
 			tag: 'Research',
 			builtWith: [
 				{ name: 'C', logo: asset('logos/c.svg') },
-				{ name: 'C++', logo: asset('logos/cpp.svg'), lift: 'dark:brightness-175' }
+				{ name: 'C++', logo: asset('logos/cpp.svg') }
 			]
 		},
 		{
@@ -55,7 +55,6 @@
 				{
 					name: 'OpenGL',
 					logo: asset('logos/opengl.svg'),
-					lift: 'dark:brightness-125',
 					wide: true
 				}
 			]
@@ -118,28 +117,19 @@
 	);
 </script>
 
-<div class="-mb-3 flex justify-end">
+<div>
 	<button
-		class="btn btn-square size-11 btn-ghost"
 		type="button"
 		popovertarget="project-sort"
 		aria-label="Sort projects, sorted {activeSummary}"
-		style="anchor-name: --project-sort"
 	>
-		<ArrowsDownUpIcon class="size-5 text-secondary" aria-hidden="true" />
+		<ArrowsDownUpIcon aria-hidden="true" />
 	</button>
-	<div
-		bind:this={menu}
-		id="project-sort"
-		class="dropdown dropdown-end mt-1.5 min-w-50 rounded-box border-2 border-base-300 bg-base-100 p-1.5"
-		popover
-		style="position-anchor: --project-sort"
-	>
-		<ul class="menu w-full p-0" aria-label="Sort projects">
+	<div bind:this={menu} id="project-sort" popover>
+		<ul aria-label="Sort projects">
 			{#each sorts as option (option.id)}
 				<li>
 					<button
-						class={['min-h-11 gap-3', sort === option.id ? 'font-bold' : 'font-normal']}
 						type="button"
 						aria-pressed={sort === option.id}
 						onclick={() => {
@@ -147,9 +137,9 @@
 							menu?.hidePopover();
 						}}
 					>
-						<span class="grow">{option.label}</span>
+						<span>{option.label}</span>
 						{#if sort === option.id}
-							<CheckIcon class="size-5 shrink-0" aria-hidden="true" />
+							<CheckIcon aria-hidden="true" />
 						{/if}
 					</button>
 				</li>
@@ -158,49 +148,35 @@
 	</div>
 </div>
 
-<ul class="grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-4">
+<ul>
 	{#each sortedProjects as project (project.name)}
-		<li class="card border-base-300 card-border">
-			<div class="card-body gap-2.5 p-5">
-				<div class="flex items-center justify-between gap-3">
-					<span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-base-300">
-						<project.icon class="size-6" aria-hidden="true" />
+		<li>
+			<div>
+				<div>
+					<span>
+						<project.icon aria-hidden="true" />
 					</span>
-					<div class="flex items-center gap-3.5">
+					<div>
 						{#if project.tag}
-							<span class="text-sm tracking-wider text-secondary uppercase">{project.tag}</span>
+							<span>{project.tag}</span>
 						{/if}
 						{#if project.builtWith.length > 0}
-							<ul class="flex items-center gap-2.5" aria-label="Built with">
+							<ul aria-label="Built with">
 								{#each project.builtWith as technology (technology.name)}
 									<li>
-										<img
-											class={[
-												'object-contain',
-												technology.lift,
-												technology.wide ? '-my-1.5 size-8' : 'size-4.5'
-											]}
-											src={technology.logo}
-											alt={technology.name}
-											title={technology.name}
-										/>
+										<img src={technology.logo} alt={technology.name} title={technology.name} />
 									</li>
 								{/each}
 							</ul>
 						{/if}
 					</div>
 				</div>
-				<h2 class="card-title text-xl">{project.name}</h2>
+				<h2>{project.name}</h2>
 				{#if project.github}
-					<div class="card-actions">
-						<a
-							class="flex min-h-11 link items-center gap-2 font-bold link-hover underline-offset-6"
-							href={project.github}
-							target="_blank"
-							rel="external noopener"
-						>
+					<div>
+						<a href={project.github} target="_blank" rel="external noopener">
 							View on GitHub
-							<CaretRightIcon class="size-5 shrink-0" aria-hidden="true" />
+							<CaretRightIcon aria-hidden="true" />
 						</a>
 					</div>
 				{/if}
