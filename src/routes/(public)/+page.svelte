@@ -1,5 +1,24 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
+	import { flight } from '#lib/stores/flight.svelte.js';
+
+	// The six cells around the honey cell, in the order the flight draws them.
+	const ringCells = [
+		'M-20.2 -7.1Q-18.0 -8.3 -15.8 -7.1L-13.0 -5.4Q-10.8 -4.2 -10.8 -1.7L-10.8 1.7Q-10.8 4.2 -13.0 5.4L-15.8 7.1Q-18.0 8.3 -20.2 7.1L-23.0 5.4Q-25.2 4.2 -25.2 1.7L-25.2 -1.7Q-25.2 -4.2 -23.0 -5.4Z',
+		'M-11.2 -22.7Q-9.0 -23.9 -6.8 -22.7L-4.0 -21.0Q-1.8 -19.7 -1.8 -17.3L-1.8 -13.9Q-1.8 -11.4 -4.0 -10.2L-6.8 -8.5Q-9.0 -7.3 -11.2 -8.5L-14.0 -10.2Q-16.2 -11.4 -16.2 -13.9L-16.2 -17.3Q-16.2 -19.7 -14.0 -21.0Z',
+		'M6.8 -22.7Q9.0 -23.9 11.2 -22.7L14.0 -21.0Q16.2 -19.7 16.2 -17.3L16.2 -13.9Q16.2 -11.4 14.0 -10.2L11.2 -8.5Q9.0 -7.3 6.8 -8.5L4.0 -10.2Q1.8 -11.4 1.8 -13.9L1.8 -17.3Q1.8 -19.7 4.0 -21.0Z',
+		'M15.8 -7.1Q18.0 -8.3 20.2 -7.1L23.0 -5.4Q25.2 -4.2 25.2 -1.7L25.2 1.7Q25.2 4.2 23.0 5.4L20.2 7.1Q18.0 8.3 15.8 7.1L13.0 5.4Q10.8 4.2 10.8 1.7L10.8 -1.7Q10.8 -4.2 13.0 -5.4Z',
+		'M6.8 8.5Q9.0 7.3 11.2 8.5L14.0 10.2Q16.2 11.4 16.2 13.9L16.2 17.3Q16.2 19.7 14.0 21.0L11.2 22.7Q9.0 23.9 6.8 22.7L4.0 21.0Q1.8 19.7 1.8 17.3L1.8 13.9Q1.8 11.4 4.0 10.2Z',
+		'M-11.2 8.5Q-9.0 7.3 -6.8 8.5L-4.0 10.2Q-1.8 11.4 -1.8 13.9L-1.8 17.3Q-1.8 19.7 -4.0 21.0L-6.8 22.7Q-9.0 23.9 -11.2 22.7L-14.0 21.0Q-16.2 19.7 -16.2 17.3L-16.2 13.9Q-16.2 11.4 -14.0 10.2Z'
+	];
+
+	// While the bee flies it is drawn on the canvas, so the drawn one steps aside.
+	const beeVisibility = $derived.by(() => {
+		if (flight.stage === 'flying') {
+			return 'hidden';
+		}
+		return 'visible';
+	});
 </script>
 
 <svelte:head>
@@ -15,8 +34,12 @@
 			<div class="notfound">
 				<div aria-hidden="true"></div>
 				<div class="notfound__picture picture">
-					<div class="logo">
-						<div class="comb-field">
+					<div class="logo" {@attach flight.attachPicture}>
+						<div
+							class="comb-field"
+							class:comb-field--waiting={flight.stage === 'waiting'}
+							style:mask-image={flight.spotlight}
+						>
 							<img class="comb" src={asset('honeycomb-honey.svg')} alt="" />
 						</div>
 						<svg
@@ -32,12 +55,15 @@
 								stroke-linecap="round"
 								stroke-linejoin="round"
 							>
-								<path
-									fill="none"
-									stroke="#f4efe4"
-									stroke-width="2.88"
-									d="M-20.2 -7.1Q-18.0 -8.3 -15.8 -7.1L-13.0 -5.4Q-10.8 -4.2 -10.8 -1.7L-10.8 1.7Q-10.8 4.2 -13.0 5.4L-15.8 7.1Q-18.0 8.3 -20.2 7.1L-23.0 5.4Q-25.2 4.2 -25.2 1.7L-25.2 -1.7Q-25.2 -4.2 -23.0 -5.4ZM-11.2 -22.7Q-9.0 -23.9 -6.8 -22.7L-4.0 -21.0Q-1.8 -19.7 -1.8 -17.3L-1.8 -13.9Q-1.8 -11.4 -4.0 -10.2L-6.8 -8.5Q-9.0 -7.3 -11.2 -8.5L-14.0 -10.2Q-16.2 -11.4 -16.2 -13.9L-16.2 -17.3Q-16.2 -19.7 -14.0 -21.0ZM6.8 -22.7Q9.0 -23.9 11.2 -22.7L14.0 -21.0Q16.2 -19.7 16.2 -17.3L16.2 -13.9Q16.2 -11.4 14.0 -10.2L11.2 -8.5Q9.0 -7.3 6.8 -8.5L4.0 -10.2Q1.8 -11.4 1.8 -13.9L1.8 -17.3Q1.8 -19.7 4.0 -21.0ZM15.8 -7.1Q18.0 -8.3 20.2 -7.1L23.0 -5.4Q25.2 -4.2 25.2 -1.7L25.2 1.7Q25.2 4.2 23.0 5.4L20.2 7.1Q18.0 8.3 15.8 7.1L13.0 5.4Q10.8 4.2 10.8 1.7L10.8 -1.7Q10.8 -4.2 13.0 -5.4ZM6.8 8.5Q9.0 7.3 11.2 8.5L14.0 10.2Q16.2 11.4 16.2 13.9L16.2 17.3Q16.2 19.7 14.0 21.0L11.2 22.7Q9.0 23.9 6.8 22.7L4.0 21.0Q1.8 19.7 1.8 17.3L1.8 13.9Q1.8 11.4 4.0 10.2ZM-11.2 8.5Q-9.0 7.3 -6.8 8.5L-4.0 10.2Q-1.8 11.4 -1.8 13.9L-1.8 17.3Q-1.8 19.7 -4.0 21.0L-6.8 22.7Q-9.0 23.9 -11.2 22.7L-14.0 21.0Q-16.2 19.7 -16.2 17.3L-16.2 13.9Q-16.2 11.4 -14.0 10.2Z"
-								/>
+								{#each ringCells as cell, index (cell)}
+									<path
+										fill="none"
+										stroke="#f4efe4"
+										stroke-width="2.88"
+										visibility={flight.ring > index ? 'visible' : 'hidden'}
+										d={cell}
+									/>
+								{/each}
 								<path
 									fill="#ffa51f"
 									stroke="#ffa51f"
@@ -48,7 +74,10 @@
 									fill="#ffa51f"
 									d="M-0.80 8.43L0.80 8.43C0.80 11.76 2.67 13.76 2.67 17.76A2.67 2.67 0 0 1 -2.67 17.76C-2.67 13.76 -0.80 11.76 -0.80 8.43Z"
 								/>
-								<g transform="translate(-39.8 -21.0) rotate(16) scale(0.4576)">
+								<g
+									visibility={beeVisibility}
+									transform="translate(-39.8 -21.0) rotate(16) scale(0.4576)"
+								>
 									<defs>
 										<clipPath id="bee-body-root">
 											<path
@@ -86,7 +115,12 @@
 									<circle cx="32" cy="-6" r="4.6" fill="#1d1b18" />
 									<circle cx="44" cy="-1" r="4.6" fill="#1d1b18" />
 								</g>
-								<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+								<g
+									visibility={beeVisibility}
+									fill="none"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
 									<path
 										d="M-24.5 -10.5 -18.2 -10.5 -2.0 -1.2"
 										stroke="#1d1b18"
@@ -113,8 +147,25 @@
 		</div>
 	</div>
 </div>
+<canvas class="flight" aria-hidden="true" {@attach flight.attach}></canvas>
 
 <style>
+	/* The bee flies in on this canvas, which lies over the whole page between the Nav and the
+	   Footer. */
+	.flight {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+	/* Until the flight starts the comb is dark, so the spotlight can bring it in. It stays lit
+	   where there is no flight: with reduced motion, and with scripting off. */
+	@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+		.comb-field--waiting {
+			opacity: 0;
+		}
+	}
 	.stage {
 		padding-block: var(--space-8);
 	}
