@@ -2,4 +2,6 @@
 	<title>Settings · julian-one</title>
 </svelte:head>
 
-<h1>Settings</h1>
+<div class="page">
+	<h1 class="title">Settings</h1>
+</div>

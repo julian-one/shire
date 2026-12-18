@@ -2,4 +2,6 @@
 	<title>Home · julian-one</title>
 </svelte:head>
 
-<h1>Home</h1>
+<div class="page">
+	<h1 class="title">Home</h1>
+</div>

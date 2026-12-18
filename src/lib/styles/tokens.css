@@ -1,0 +1,42 @@
+/* julian-one.com — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #1d1b18;
+  --ink: #f4efe4;
+  --muted: #a8a091;
+  --line: #3d3832;
+  --accent: #ffa51f;
+  --on-accent: #1d1b18;
+  --error: #ff6b5e;
+  --success: #5fd6ae;
+  --glow: 0 0 16px -2px #ffa51f;
+  --glow-cell: 0 0 3px #ffa51f;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius: 0.75rem;
+  --radius-sm: 0.375rem;
+  --stroke: 1.5px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --measure-page: 50rem;
+  --measure-text: 72ch;
+  --time-fast: 120ms;
+  --time-tick: 500ms;
+  --font-mono: "Comic Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.display { font-family: var(--font-mono); font-size: 3.5rem; line-height: 4rem; font-weight: 700; }
+.title { font-family: var(--font-mono); font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; }
+.heading-lg { font-family: var(--font-mono); font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; }
+.heading-md { font-family: var(--font-mono); font-size: 1.375rem; line-height: 2rem; font-weight: 700; }
+.heading-sm { font-family: var(--font-mono); font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.body { font-family: var(--font-mono); font-size: 1rem; line-height: 1.75rem; font-weight: 400; }
+.body-italic { font-family: var(--font-mono); font-size: 1rem; line-height: 1.75rem; font-weight: 400; font-style: italic; }
+.body-strong { font-family: var(--font-mono); font-size: 1rem; line-height: 1.75rem; font-weight: 700; }
+.label { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5rem; font-weight: 700; }
+.small { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5rem; font-weight: 400; }
+.caption { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.25rem; font-weight: 500; }
