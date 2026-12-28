@@ -12,9 +12,9 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="shell">
+<div class="site">
 	<Navbar />
-	<main id="main">
+	<main class="site__main" id="main">
 		{@render children()}
 	</main>
 	<Footer />
@@ -23,18 +23,9 @@
 <Toasts />
 
 <style>
-	/* One full-height column: the Nav on top, the Footer at the bottom, the page between. */
-	.shell {
-		display: flex;
-		flex-direction: column;
-		min-height: 100vh;
-		box-sizing: border-box;
-		overflow: hidden;
-	}
+	/* A column, so that a page can grow to the full height and center itself in it. */
 	main {
-		position: relative;
 		display: flex;
-		flex: 1 0 auto;
 		flex-direction: column;
 	}
 	/* A page placed straight in this column would shrink to the width of its content, because its

@@ -1,4 +1,4 @@
-/* julian-one.com components. Controls and frames are outlines that fill only when touched; drawings follow the comb rule (amber filled, empty outlined). */
+/* julian-one.com components. Controls and frames are outlines that fill only when touched; drawings follow the comb rule (amber filled, empty outlined); a hexagon with an amber edge is a link. */
 
 :root {
   color-scheme: dark;   /* the system is dark only: tell the browser, so scrollbars and form controls match */
@@ -52,28 +52,23 @@
 
 /* Nav */
 .nav { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2) var(--space-4); font:var(--type-small); color:var(--ink); }
-.nav__site { display:inline-flex; align-items:center; gap:1px; font-weight:700; margin-right:auto; color:var(--ink); text-decoration:none; }
-.nav__mark { display:block; width:1.5rem; height:1.5rem; margin:.2rem -.15rem 0; }   /* the mark stands in for the o of julian-one */
+.nav__site { display:inline-block; font-weight:700; margin-right:auto; color:var(--ink); text-decoration:none; white-space:nowrap; }
+/* The hexagon stands in for the o of julian-one: one character wide, at the height and weight of the font's own bold o, sitting on the baseline. Sizes are in em so it follows the text. */
+.nav__mark { display:inline-block; width:.62em; height:.696em; vertical-align:-.051em; overflow:visible; fill:none; stroke:var(--accent); stroke-width:9.16; stroke-linejoin:round; }
 .nav__link { color:var(--ink); text-decoration:underline transparent; text-decoration-thickness:var(--stroke); text-underline-offset:var(--space-1); }
 .nav__link.is-hover { text-decoration-color:var(--accent); }
-.nav__link[aria-current="page"] { color:var(--accent); text-decoration-color:var(--accent); }
+.nav__link[aria-current] { color:var(--accent); text-decoration-color:var(--accent); }
 
-/* Project: one piece of work, with its hexagon cell; the featured one is amber and drips, like the center of the logo */
-.projects { display:grid; gap:var(--space-6); max-width:var(--measure-text); margin:0; padding:0; list-style:none; font:var(--type-body); }
-.project { display:grid; grid-template-columns:2.5rem 1fr; gap:var(--space-4); align-items:start; font:var(--type-body); color:var(--ink); }
-.project__cell { display:block; width:2.5rem; height:2.5rem; fill:none; stroke:var(--ink); stroke-width:7.1px; stroke-linejoin:round; }   /* the logo's heavy outline, in the drawing's own units */
-.project--featured .project__cell { fill:var(--accent); stroke:none; filter:drop-shadow(var(--glow-cell)); }
-.project__title { margin:0; font:var(--type-heading-sm); }
-.project__text { margin:var(--space-1) 0 var(--space-2); }
-
-/* Portrait: an amber-toned photo cut to a soft-cornered hexagon, like one cell of the logo; no outline */
-.portrait { position:relative; flex:none; width:10rem; aspect-ratio:1; margin:0; }
+/* Portrait: an amber-toned photo cut to one cell of the comb, with an amber edge and a soft glow. The one amber-edged hexagon that is not a link. */
+.portrait { position:relative; flex:none; width:11.25rem; aspect-ratio:44 / 51; margin:0; filter:drop-shadow(var(--glow-portrait)); }
 .portrait--lg { width:15rem; }
-.portrait__photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; clip-path:polygon(37.0% 7.5%, 43.5% 4.7%, 50.0% 3.7%, 56.5% 4.7%, 63.0% 7.5%, 80.3% 17.5%, 86.0% 21.7%, 90.1% 26.9%, 92.5% 33.0%, 93.3% 40.0%, 93.3% 60.0%, 92.5% 67.0%, 90.1% 73.1%, 86.0% 78.3%, 80.3% 82.5%, 63.0% 92.5%, 56.5% 95.3%, 50.0% 96.2%, 43.5% 95.3%, 37.0% 92.5%, 19.7% 82.5%, 14.0% 78.3%, 9.9% 73.1%, 7.5% 67.0%, 6.7% 60.0%, 6.7% 40.0%, 7.5% 33.0%, 9.9% 26.9%, 14.0% 21.7%, 19.7% 17.5%);   /* a hexagon with softened corners */ }
+.portrait__photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; clip-path:polygon(35.9% 10.0%, 39.4% 8.5%, 43.0% 7.4%, 46.5% 6.7%, 50.0% 6.5%, 53.5% 6.7%, 57.0% 7.4%, 60.6% 8.5%, 64.1% 10.0%, 83.0% 19.4%, 86.3% 21.3%, 89.2% 23.4%, 91.7% 25.7%, 93.7% 28.2%, 95.3% 31.0%, 96.4% 34.0%, 97.0% 37.2%, 97.3% 40.6%, 97.3% 59.4%, 97.0% 62.8%, 96.4% 66.0%, 95.3% 69.0%, 93.7% 71.8%, 91.7% 74.3%, 89.2% 76.6%, 86.3% 78.7%, 83.0% 80.6%, 64.1% 90.0%, 60.6% 91.5%, 57.0% 92.6%, 53.5% 93.3%, 50.0% 93.5%, 46.5% 93.3%, 43.0% 92.6%, 39.4% 91.5%, 35.9% 90.0%, 17.0% 80.6%, 13.7% 78.7%, 10.8% 76.6%, 8.3% 74.3%, 6.3% 71.8%, 4.7% 69.0%, 3.6% 66.0%, 3.0% 62.8%, 2.7% 59.4%, 2.7% 40.6%, 3.0% 37.2%, 3.6% 34.0%, 4.7% 31.0%, 6.3% 28.2%, 8.3% 25.7%, 10.8% 23.4%, 13.7% 21.3%, 17.0% 19.4%); }
+.portrait__edge { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke:var(--accent); stroke-width:var(--stroke); }
+.portrait__edge path { vector-effect:non-scaling-stroke; }
 
-/* Footer: a divider and the links out, centered */
-.footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:var(--space-2) var(--space-6); margin-top:var(--space-8); padding-block:var(--space-6);
-  border-top:var(--stroke) solid var(--line); font:var(--type-small); color:var(--muted); }
+/* Footer: the links out, centered, with no divider */
+.footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:var(--space-2) var(--space-6); margin-top:var(--space-8); padding-block:var(--space-6) var(--space-4);
+  font:var(--type-small); color:var(--muted); }
 .footer__links { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-2) var(--space-6); margin:0; padding:0; list-style:none; }
 .footer__link { display:inline-flex; align-items:center; gap:var(--space-2); color:var(--ink); text-decoration:underline transparent; text-decoration-thickness:var(--stroke); text-underline-offset:var(--space-1); }
 .footer__link.is-hover { text-decoration-color:var(--accent); }
@@ -148,19 +143,9 @@ textarea.field__input { min-height:7rem; resize:vertical; }
 .statusline { display:flex; flex-wrap:wrap; margin:0; padding:0; list-style:none; font:var(--type-caption); color:var(--muted); }
 .statusline > * + *::before { content:"\00B7"; content:"\00B7" / ""; margin:0 var(--space-2); }
 
-/* NotFound: the words beside a honeycomb with one cell missing */
-.notfound { display:grid; grid-template-columns:1fr minmax(0, 22rem); align-items:center; gap:var(--space-6); }
-.notfound__words { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-4); }
-.notfound__words > * { margin:0; }
+/* NotFound: a comb like the one on About, with one cell missing where the portrait would be */
 .notfound__number { font-size:3.5rem; line-height:4rem; font-weight:700; color:var(--muted); }   /* display size */
-.notfound__picture { position:relative; }
-.notfound__bee { position:absolute; left:20%; top:21%; width:40%; height:auto; }   /* the builder bee, beside the missing cell */
-.honeycomb { display:block; width:100%; height:auto; fill:none; stroke:var(--line); stroke-width:var(--stroke); stroke-linejoin:round; }
-.honeycomb path { vector-effect:non-scaling-stroke; }
-.honeycomb .honeycomb__ring { vector-effect:none; }   /* the ring takes the logo's heavy outline, which scales with the drawing */
-.honeycomb__ring { stroke:var(--ink); }
-.honeycomb__gone { stroke:var(--muted); stroke-dasharray:3 3; }
-.honeycomb__lit { fill:var(--accent); stroke:var(--accent); filter:drop-shadow(var(--glow-cell)); }
+.notfound__bee { width:78%; height:auto; }   /* the builder bee, inside the missing cell */
 
 /* Hover fills only where there is a pointer that can hover, so they never stick after a tap */
 @media (hover: hover) {
@@ -182,7 +167,6 @@ textarea.field__input { min-height:7rem; resize:vertical; }
   .page { padding-inline:var(--space-4); }
   .display { font-size:1.75rem; line-height:2.25rem; }
   .title { font-size:1.375rem; line-height:2rem; }
-  .notfound { grid-template-columns:1fr; }
   .notfound__number { font-size:1.75rem; line-height:2.25rem; }
 }
 
@@ -195,7 +179,7 @@ textarea.field__input { min-height:7rem; resize:vertical; }
 /* Focus replaces a shape's own line, so nothing is ever drawn twice: a framed shape takes the ring on its own edge, and a link or a field drops its underline */
 .btn:focus-visible, .btn.is-focus { border-color:transparent; outline-offset:calc(-1 * var(--stroke)); }
 .link:focus-visible, .link.is-focus { border-bottom-color:transparent; }
-.nav__link:focus-visible, .nav__link.is-focus, .nav__link[aria-current="page"]:focus-visible, .nav__link[aria-current="page"].is-focus, .nav__link:focus-visible:hover,
+.nav__link:focus-visible, .nav__link.is-focus, .nav__link[aria-current]:focus-visible, .nav__link[aria-current].is-focus, .nav__link:focus-visible:hover,
 .footer__link:focus-visible, .footer__link:focus-visible:hover { text-decoration-color:transparent; }
 
 /* Button, busy: the action is under way. The label says so ("Sending"); nothing spins. */
@@ -218,17 +202,218 @@ textarea.field__input { min-height:7rem; resize:vertical; }
 .prose figure > img { display:block; max-width:100%; height:auto; border-radius:var(--radius); }
 .prose figcaption { margin-top:var(--space-2); font:var(--type-caption); color:var(--muted); }
 
-/* Page patterns: the portrait beside the opening text, and a form */
-.intro { display:grid; grid-template-columns:auto 1fr; gap:var(--space-8); align-items:center; }
+/* Form: used by the sign-in page, which the design system does not draw. Keep it when copying a new version in. */
 .form { display:grid; gap:var(--space-6); max-width:28rem; }
 .form__actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
-.sent { display:grid; justify-items:start; gap:var(--space-4); }
-.sent__bee { width:7rem; height:auto; }
-@media (max-width:40rem) { .intro { grid-template-columns:1fr; gap:var(--space-6); } }
+
+/* Hexagon: one cell. An amber edge means it is a link; a quiet line edge means it only holds something. On hover the color fades in, and nothing else happens.
+   The corners of the box let the pointer through, so cells can overlap in a comb. */
+.hex { position:relative; display:block; box-sizing:border-box; width:10rem; aspect-ratio:44 / 51; color:var(--ink); text-decoration:none; pointer-events:none; }
+.hex__svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.hex__svg path { vector-effect:non-scaling-stroke; }
+.hex__shape { fill:var(--cell); stroke:var(--line); stroke-width:var(--stroke); pointer-events:fill; }
+.hex__in { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-1); padding:0 16%; text-align:center; }
+.hex__logo { width:2.5rem; height:2.25rem; object-fit:contain; }
+.hex__label { font:var(--type-label); }
+.hex__note { font:var(--type-caption); color:var(--muted); text-wrap:balance; }
+.hex--link .hex__shape { stroke:var(--accent); }
+.hex.is-hover { z-index:1; }
+.hex.is-hover .hex__shape { fill:var(--cell-lit); stroke:var(--accent); }
+.hex.is-hover .hex__note { color:var(--ink); }
+.hex--link.is-hover { color:var(--on-accent); }
+.hex--link.is-hover .hex__shape { fill:var(--accent); }
+.hex--link.is-hover .hex__note { color:inherit; }
+/* Focus follows the shape: the edge itself thickens, because a square ring would cut across the neighbors */
+.hex--link:focus-visible, .hex--link.is-focus { z-index:1; outline:none; }
+.hex--link:focus-visible .hex__shape, .hex--link.is-focus .hex__shape { stroke-width:4px; }
+.hex--link:focus-visible:hover .hex__shape { stroke:var(--ink); }
+@media (hover: hover) {
+  .hex:hover { z-index:1; }
+  .hex:hover .hex__shape { fill:var(--cell-lit); stroke:var(--accent); }
+  .hex:hover .hex__note { color:var(--ink); }
+  .hex--link:hover { color:var(--on-accent); }
+  .hex--link:hover .hex__shape { fill:var(--accent); }
+  .hex--link:hover .hex__note { color:inherit; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hex__shape { transition:fill var(--time-fade) ease-out, stroke var(--time-fade) ease-out; }
+  .hex, .hex__note { transition:color var(--time-fade) ease-out; }
+}
+
+/* Page frame: the header and footer run the full width; the content sits between them */
+.site { position:relative; overflow:hidden; min-height:100vh; box-sizing:border-box; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font-family:var(--font-mono); }
+.site__bar { padding-inline:var(--space-6); }
+.site__bar .nav { padding-block:var(--space-6); }
+.site__main { flex:1 0 auto; }
+.site__main--center { display:flex; flex-direction:column; justify-content:center; }
+.site__main--center > .page { width:100%; box-sizing:border-box; max-width:calc(var(--measure-page) + 2 * var(--space-6)); }   /* the gutters count inside the width here, so a narrow screen does not push the column off center */
+.site__sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.sections { display:flex; flex-direction:column; gap:var(--space-8); }
+/* Page head: the title, one plain line under it, and an optional action at the right */
+.page-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--space-3) var(--space-4); }
+.page-head h1, .page-head p { margin:0; }
+.page-head__sub { margin-top:var(--space-3) !important; font:var(--type-heading-sm); }
+.page-head .statusline { margin-top:var(--space-2); }
+
+/* More about me: a small line hexagon beside each sibling page's name */
+.more { display:flex; flex-direction:column; gap:var(--space-1); border-top:var(--stroke) solid var(--line); padding-top:var(--space-6); }
+.more__label { margin:0; font:var(--type-caption); color:var(--muted); }
+.more__links { display:flex; flex-wrap:wrap; align-items:center; gap:0 var(--space-8); }
+.hex-link { display:inline-flex; align-items:center; gap:var(--space-2); min-height:2.75rem; color:var(--ink); text-decoration:none; border-radius:var(--radius-sm); }
+.hex-link__cell { flex:none; width:1.125rem; height:1.2rem; overflow:visible; fill:none; stroke:var(--accent); stroke-width:2.2; stroke-linejoin:round; }
+.hex-link__fill { fill:var(--accent); opacity:0; }
+.hex-link:focus-visible, .hex-link.is-focus { outline:var(--focus-width) solid var(--accent); outline-offset:var(--focus-offset); }
+.hex-link.is-hover .hex-link__fill, .hex-link:focus-visible .hex-link__fill, .hex-link.is-focus .hex-link__fill { opacity:1; }
+.hex-link.is-hover .link, .hex-link:focus-visible .link, .hex-link.is-focus .link { color:var(--accent); }
+.hex-link:focus-visible .link, .hex-link.is-focus .link { border-bottom-color:transparent; }   /* the ring replaces the underline, as on every other link */
+@media (hover: hover) {
+  .hex-link:hover .hex-link__fill { opacity:1; }
+  .hex-link:hover .link { color:var(--accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hex-link__fill { transition:opacity var(--time-fade) ease-out; }
+}
+
+/* Hexagon variants: a bare line that draws itself once, and a quiet cell that only fills the background */
+.hex--line .hex__shape { fill:transparent; vector-effect:none; stroke-width:.46px; }   /* in the drawing's own units, so that the line can draw itself: 1.5px at 9rem wide */
+.hex--line:focus-visible .hex__shape, .hex--line.is-focus .hex__shape { stroke-width:1.22px; }
+.hex--quiet .hex__shape { fill:none; pointer-events:none; }
+/* A missing cell: dashed means "not here". It never reacts. */
+.hex--missing .hex__shape { fill:none; stroke:var(--muted); stroke-dasharray:6 6; pointer-events:none; }
+.hex--missing .hex__in { padding:0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hex--line .hex__shape { stroke-dasharray:1.05 1; animation:hex-draw 1600ms cubic-bezier(.6,0,.2,1) backwards; }
+}
+@keyframes hex-draw { from { stroke-dashoffset:1.05; } to { stroke-dashoffset:0; } }
+
+/* About: the greeting beside a comb of the portrait and three links. --x counts half cells, --y counts rows. */
+.hello { display:grid; grid-template-columns:minmax(0,1fr) 22.5rem; gap:var(--space-6); align-items:center; padding-block:var(--space-8); }
+.hello__words { display:flex; flex-direction:column; gap:var(--space-2); }
+.hello__words > * { margin:0; }
+.hello__small { font-size:2.5rem; line-height:3rem; font-weight:700; color:var(--muted); }
+.hello__name { font-size:3.25rem; line-height:3.75rem; font-weight:700; letter-spacing:-.02em; white-space:nowrap; }
+.hello__line { margin-top:var(--space-3); }
+.hello__line strong { font-weight:700; color:var(--accent); }
+.comb { position:relative; aspect-ratio:88 / 127.2; }
+.comb__cell { position:absolute; width:50%; left:calc(var(--x) * 25%); top:calc(var(--y) * 29.953%); }
+.comb .hex__label { font-size:1rem; }
+
+/* Projects: a pair of large cells. The art fills the top of each and fades out behind the words. */
+.works { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-block:var(--space-2) var(--space-4); }
+.works__back { position:absolute; inset:0; pointer-events:none; }
+.works__quiet { position:absolute; width:50%; }
+.work circle { vector-effect:non-scaling-stroke; }
+.work { width:auto; z-index:1; pointer-events:auto; aspect-ratio:auto; }
+.work .hex__svg { position:static; display:block; height:auto; aspect-ratio:44 / 51; }
+.work__art { -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-image:linear-gradient(#000 34%,transparent 52%); mask-image:linear-gradient(#000 34%,transparent 52%); }
+.work__art--low { -webkit-mask-image:linear-gradient(#000 40%,transparent 78%); mask-image:linear-gradient(#000 40%,transparent 78%); }
+.work__words { position:absolute; inset:50% 0 auto; display:flex; flex-direction:column; align-items:center; gap:var(--space-1); text-align:center; }
+.work__words > * { margin:0; }
+.work__title { font-size:1.375rem; line-height:2rem; font-weight:700; }
+.work__text { width:66%; font:var(--type-small); color:var(--muted); text-wrap:balance; }
+.work__edge { fill:none; stroke:var(--accent); stroke-width:var(--stroke); }
+.work .hex__shape { stroke:none; }
+.work:focus-visible .work__edge { stroke-width:4px; }
+.work:focus-visible .hex__shape { stroke-width:0; }
+.life-art__live { fill:color-mix(in srgb,var(--ink) 38%,transparent); }
+.life-art__new { fill:var(--accent); }
+.ball-art { fill:none; stroke:color-mix(in srgb,var(--ink) 45%,transparent); stroke-width:var(--stroke); stroke-linecap:round; stroke-linejoin:round; }
+@media (hover: hover) {
+  .work:hover { color:var(--ink); }
+  .work:hover .hex__shape { fill:var(--cell-lit); }
+  .work:hover .life-art__live { fill:var(--accent); }
+  .work:hover .life-art__new { fill:var(--ink); }
+  .work:hover .ball-art { stroke:var(--ink); }
+  .work:hover .ball-art__stitch { stroke:var(--accent); }
+}
+
+/* Experience: cells joined by a dotted path. --p (0 to 1) is how far the amber has traveled; without a script it is complete. */
+.path { --p:1; position:relative; display:grid; grid-auto-rows:14rem; margin:0; padding:0; list-style:none; }
+.path__lines { position:absolute; inset:0; }
+.path__line { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke:var(--line); stroke-width:2.5px; stroke-linecap:round; stroke-dasharray:.1 9; }
+.path__line path { vector-effect:non-scaling-stroke; }
+.path__line--lit { stroke:var(--accent); clip-path:inset(-1rem -1rem calc((1 - var(--p)) * 100%) -1rem); }
+.path__stop { position:relative; display:grid; grid-template-columns:10rem minmax(0,1fr); gap:var(--space-8); align-items:center; }
+.path__stop:nth-child(odd) { grid-template-columns:minmax(0,1fr) 10rem; }
+.path__stop:nth-child(odd) .hex { order:2; }
+.path__stop:nth-child(odd) .path__words { justify-self:end; width:min(100%,34rem); }
+.path__stop.is-past .hex__shape { stroke:var(--accent); }
+/* Hovering anywhere on a stop lights its cell */
+@media (hover: hover) { .path__stop:hover .hex__shape { fill:var(--cell-lit); stroke:var(--accent); } }
+.path__logo { width:70%; height:auto; }
+.path__logo--tall { width:42%; }
+.path .hex__in { padding:0; }
+.path__words > * { margin:0; }
+.path__kind { font:var(--type-caption); color:var(--muted); }
+.path__title { font:var(--type-heading-sm); font-weight:700; text-wrap:balance; }
+.path__org { font:var(--type-label); }
+.path__text { font:var(--type-small); color:var(--muted); text-wrap:pretty; }
+.path__words .statusline { margin-top:var(--space-1); }
+
+/* Technologies: a comb of holders in rows of five and four, with buttons that dim everything outside one group */
+.tech { display:flex; flex-direction:column; gap:var(--space-6); }
+.filters { display:flex; flex-wrap:wrap; gap:var(--space-2); }
+.filters__key { min-height:2.75rem; padding:0 var(--space-4); border:0; border-radius:999px; background:color-mix(in srgb,var(--ink) 7%,transparent); color:var(--ink); font:var(--type-small); cursor:pointer; }
+.filters__key span { color:var(--muted); }
+.filters__key[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); }
+.filters__key[aria-pressed="true"] span { color:inherit; }
+.filters__key:focus-visible { outline:var(--focus-width) solid var(--accent); outline-offset:var(--focus-offset); }
+.tech__comb { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); margin:0; padding:0 0 4%; list-style:none; }
+.tech__comb > .hex { width:auto; grid-column-end:span 2; margin-bottom:-28%; }
+.tech__comb > .hex:nth-child(9n+6) { grid-column-start:2; }
+.tech__comb .hex.is-dim { opacity:.22; }
+.tech .hex__in { gap:0; padding:0; }
+.tech .hex__logo { margin-bottom:var(--space-2); filter:brightness(var(--lift,1)); }
+.tech .hex__label { font-size:.8125rem; line-height:1.125rem; font-weight:500; }
+.cloud { display:grid; grid-template-columns:9rem minmax(0,1fr); gap:var(--space-8); align-items:center; }
+.cloud > .hex { width:auto; }
+.cloud__services { display:grid; grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr)); gap:var(--space-2) var(--space-3); margin:0; padding:0; list-style:none; font:var(--type-small); }
+.cloud__services li { display:flex; align-items:center; gap:var(--space-2); white-space:nowrap; }
+.cloud__services img { width:1.25rem; height:1.25rem; border-radius:3px; }
+.cloud__services span { font:var(--type-caption); color:var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .tech__comb .hex { transition:opacity var(--time-fade) ease-out; }
+  .life-art__live { transition:fill var(--time-fade) ease-out; }
+  .ball-art { transition:stroke var(--time-fade) ease-out; }
+}
+
+/* These layouts hold large cells side by side, so they stack earlier than the rest of the system */
+@media (max-width: 48rem) {
+  .hello { grid-template-columns:minmax(0,1fr); gap:var(--space-8); }
+  .hello__small { font-size:1.75rem; line-height:2.25rem; }
+  .hello__name { font-size:2.25rem; line-height:2.75rem; }
+  .comb { width:min(100%,21rem); margin-inline:auto; }
+  .comb .hex__label { font-size:.875rem; }
+  .comb__cell--top { display:none; }
+  .works { grid-template-columns:minmax(0,1fr); gap:var(--space-8); }
+  .works__quiet { display:none; }
+  .work .hex__svg { width:min(100%,17rem); margin-inline:auto; }
+  .work__art { -webkit-mask-image:none; mask-image:none; }
+  .work .ball-art { translate:0 8.5px; scale:1.2; transform-origin:0 -13.5px; }   /* the whole cell is free for the art here */
+  .work__words { position:static; margin-top:var(--space-4); }
+  .work__text { width:auto; }
+  .path { grid-auto-rows:auto; gap:var(--space-8); }
+  .path__line { display:none; }
+  .path__lines { top:5rem; bottom:5rem; left:2.5rem; right:auto; width:0; border-left:2.5px dotted var(--line); }
+  .path__stop, .path__stop:nth-child(odd) { grid-template-columns:5rem minmax(0,1fr); gap:var(--space-4); }
+  .path__stop .hex { width:auto; }
+  .path__stop:nth-child(odd) .hex { order:0; }
+  .path__stop:nth-child(odd) .path__words { justify-self:auto; width:auto; }
+}
+@media (max-width: 40rem) {
+  .tech__comb { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .tech__comb > .hex:nth-child(9n+6) { grid-column-start:auto; }
+  .tech__comb > .hex:nth-child(5n+4) { grid-column-start:2; }
+  .tech .hex__logo { width:1.875rem; height:1.625rem; margin-bottom:var(--space-1); }
+  .tech .hex__label { font-size:.75rem; line-height:1rem; }
+  .cloud { grid-template-columns:minmax(0,1fr); gap:var(--space-4); }
+  .cloud > .hex { width:7.5rem; }
+  .cloud__services { grid-template-columns:repeat(auto-fill,minmax(9.75rem,1fr)); font:var(--type-caption); }
+}
 
 /* Print: dark ink on white paper. The site is dark only on screens. */
 @media print {
-  :root { --bg:#fff; --ink:#1d1b18; --muted:#5c564e; --line:#c9c3b8; --accent:#1d1b18; --on-accent:#fff; --glow:none; --glow-cell:none; color-scheme:light; }
+  :root { --bg:#fff; --ink:#1d1b18; --muted:#5c564e; --line:#c9c3b8; --cell:#fff; --cell-lit:#fff; --accent:#1d1b18; --on-accent:#fff; --glow:none; --glow-cell:none; --glow-portrait:0 0 0 transparent; color-scheme:light; }
   .nav__link, .footer, .board__controls, .skip-link { display:none; }
   .btn { border-color:var(--ink); color:var(--ink); }
 }

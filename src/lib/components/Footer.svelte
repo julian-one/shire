@@ -1,4 +1,4 @@
-<div class="bar">
+<div class="site__bar">
 	<footer class="footer">
 		<ul class="footer__links">
 			<li>
@@ -36,16 +36,9 @@
 </div>
 
 <style>
-	.bar {
-		padding-inline: var(--space-6);
-	}
-	/* The canvas draws the footer without the design system's divider line. */
-	.footer {
-		border-top: 0;
-		padding-block: var(--space-6) var(--space-4);
-	}
+	/* On phones the gutters match the page's own. */
 	@media (max-width: 40rem) {
-		.bar {
+		.site__bar {
 			padding-inline: var(--space-4);
 		}
 	}

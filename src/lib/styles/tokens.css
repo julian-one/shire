@@ -4,12 +4,15 @@
   --ink: #f4efe4;
   --muted: #a8a091;
   --line: #3d3832;
+  --cell: #282622;
+  --cell-lit: #3d2e19;
   --accent: #ffa51f;
   --on-accent: #1d1b18;
   --error: #ff6b5e;
   --success: #5fd6ae;
   --glow: 0 0 16px -2px #ffa51f;
   --glow-cell: 0 0 3px #ffa51f;
+  --glow-portrait: 0 0 14px rgba(255, 165, 31, 0.45);
 }
 :root {
   --space-1: 4px;
@@ -27,6 +30,7 @@
   --measure-text: 72ch;
   --time-fast: 120ms;
   --time-tick: 500ms;
+  --time-fade: 300ms;
   --font-mono: "Comic Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 .display { font-family: var(--font-mono); font-size: 3.5rem; line-height: 4rem; font-weight: 700; }
