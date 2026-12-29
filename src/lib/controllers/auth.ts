@@ -1,4 +1,4 @@
-import Moria from '#lib/moria.js';
+import Moria from '#lib/controllers/moria.js';
 
 class AuthController {
 	async login(email: string, password: string): Promise<void> {
