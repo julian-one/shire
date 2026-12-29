@@ -1,0 +1,85 @@
+.lesson {
+	max-width: 71rem;
+	margin: auto;
+	padding: 0 var(--space-6);
+	font: var(--type-body);
+}
+.lesson section {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(2rem, 6vw, 6rem);
+	align-items: center;
+	padding: clamp(3rem, 8vw, 7rem) 0;
+	border-bottom: 1px solid var(--line);
+}
+.lesson :is(figure, p, h1, h2) {
+	margin: 0;
+}
+.lesson :is(figure, section > div) {
+	display: grid;
+	gap: 1.1rem;
+	min-width: 0;
+}
+.lesson h2 {
+	font-size: clamp(1.4rem, 3vw, 2rem);
+	line-height: 1.2;
+}
+.lesson svg {
+	display: block;
+	width: 100%;
+	max-height: 18rem;
+	color: var(--ink);
+}
+.lesson :is(label, figcaption, table, .numbers) {
+	font: var(--type-small);
+	font-family: var(--font-mono);
+}
+.lesson figcaption {
+	color: var(--muted);
+}
+.lesson input {
+	display: block;
+	width: 100%;
+	margin: 0.65rem 0;
+	accent-color: var(--accent);
+	cursor: pointer;
+}
+.lesson :is(strong, output, a) {
+	color: var(--accent);
+}
+.lesson table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+.lesson :is(th, td) {
+	text-align: right;
+	padding: 0.65rem 0.2rem;
+	border-bottom: 1px solid var(--line);
+}
+.lesson th:first-child {
+	text-align: left;
+}
+.lesson nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	padding: 3rem 0;
+}
+.lesson a {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+@media (max-width: 48rem) {
+	.lesson {
+		padding: 0 var(--space-4);
+	}
+	.lesson section {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lesson .display {
+		font-size: 1.9rem;
+		line-height: 1.2;
+	}
+}
