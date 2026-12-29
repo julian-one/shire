@@ -17,7 +17,7 @@
 </svelte:head>
 
 <div class="page stack">
-	<p><a class="link" href={resolve('/(public)/projects')}>All projects</a></p>
+	<p><a class="link" href={resolve('/(public)/about/projects')}>All projects</a></p>
 	<header class="page-head">
 		<div>
 			<h1 class="title">Game of Life</h1>

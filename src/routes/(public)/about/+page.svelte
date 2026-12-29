@@ -8,7 +8,7 @@
 		{
 			x: 1,
 			y: 0,
-			href: resolve('/(public)/projects'),
+			href: resolve('/(public)/about/projects'),
 			label: 'Projects',
 			note: "See what's keeping me busy"
 		},

@@ -8,7 +8,6 @@
 	const auth = new AuthController();
 
 	const aboutHref = resolve('/(public)/about');
-	const projectsHref = resolve('/(public)/projects');
 
 	// The About link is lit on the About page itself, and on the pages it leads to.
 	const aboutCurrent = $derived.by(() => {
@@ -17,9 +16,6 @@
 			return 'page';
 		}
 		if (path.startsWith(`${aboutHref}/`)) {
-			return 'true';
-		}
-		if (path === projectsHref || path.startsWith(`${projectsHref}/`)) {
 			return 'true';
 		}
 		return undefined;

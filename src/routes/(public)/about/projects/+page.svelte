@@ -145,7 +145,7 @@
 		</div>
 		<a
 			class="hex hex--link work"
-			href={resolve('/(public)/projects/life')}
+			href={resolve('/(public)/about/projects/life')}
 			onmouseenter={() => {
 				play(Infinity);
 			}}
@@ -179,7 +179,7 @@
 				<p class="work__text">Conway's Game of Life, animated in the terminal or on a canvas.</p>
 			</div>
 		</a>
-		<a class="hex hex--link work" href={resolve('/(public)/projects/mlb')}>
+		<a class="hex hex--link work" href={resolve('/(public)/about/projects/mlb')}>
 			<svg class="hex__svg" viewBox={hexViewBox} aria-hidden="true">
 				<defs>
 					<clipPath id="work-mlb">

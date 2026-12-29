@@ -17,7 +17,7 @@
 			<HexLink href={resolve('/(public)/about/experience')} label="Experience" />
 		{/if}
 		{#if current !== 'projects'}
-			<HexLink href={resolve('/(public)/projects')} label="Projects" />
+			<HexLink href={resolve('/(public)/about/projects')} label="Projects" />
 		{/if}
 		{#if current !== 'technologies'}
 			<HexLink href={resolve('/(public)/about/technologies')} label="Technologies" />
