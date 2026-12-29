@@ -1,0 +1,213 @@
+/* The classes every figure on this page is drawn with. Inside a figure, sizes are in the units
+   of its own drawing and line widths are in pixels. Amber marks what the text is about, a dashed
+   line is a negative number, and a neuron is brighter the higher its activation. */
+.nf {
+	display: grid;
+	gap: var(--space-3);
+	min-width: 0;
+	font-family: var(--font-mono);
+	color: var(--ink);
+}
+.nf__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 17rem;
+	overflow: visible;
+}
+
+/* The figures with more in them get more room. */
+.nf--forward .nf__svg,
+.nf--hill .nf__svg,
+.nf--bowl .nf__svg {
+	max-height: 26rem;
+}
+.nf--layers .nf__svg {
+	max-height: 22rem;
+}
+.nf--outputs .nf__svg,
+.nf--back .nf__svg,
+.nf--loop .nf__svg {
+	max-height: 20rem;
+}
+.nf--static .nf__svg {
+	max-height: 12rem;
+}
+
+/* The lines between the pixels of a picture, or the edge around it. */
+.nf__grid {
+	fill: none;
+	stroke: var(--line);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+/* A pixel, a bar or a box. */
+.nf__rect {
+	fill: var(--ink);
+	stroke: none;
+}
+.nf__rect--on {
+	fill: var(--accent);
+}
+.nf__rect--track {
+	fill: var(--line);
+}
+.nf__rect--open,
+.nf__rect--box,
+.nf__rect--mark {
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+}
+.nf__rect--mark {
+	stroke: var(--accent);
+	stroke-width: 2;
+}
+.nf__rect--box.nf__rect--on {
+	stroke: var(--accent);
+}
+
+/* A line, a curve or the head of an arrow. Each one sets its own width. */
+.nf__path {
+	fill: none;
+	stroke: var(--ink);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+.nf__path--on {
+	stroke: var(--accent);
+}
+.nf__path--muted {
+	stroke: var(--muted);
+}
+.nf__path--dash {
+	stroke-dasharray: 5 4;
+}
+.nf__path--fill {
+	fill: var(--ink);
+	stroke: none;
+}
+.nf__path--fill.nf__path--on {
+	fill: var(--accent);
+}
+.nf__path--fill.nf__path--muted {
+	fill: var(--muted);
+}
+
+/* A neuron. --activation is how brightly it is lit, from 0 for dark to 1 for fully lit. It is
+   never see-through, so the lines that end at its middle stay hidden behind it. */
+.nf__node {
+	fill: color-mix(in srgb, var(--ink) calc(var(--activation, 0) * 100%), var(--bg));
+	stroke: var(--ink);
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+}
+.nf__node--on {
+	fill: var(--accent);
+	stroke: var(--accent);
+}
+.nf__node--ring {
+	stroke: var(--accent);
+}
+.nf__node--ball {
+	fill: var(--accent);
+	stroke: none;
+}
+.nf__node--dot {
+	fill: var(--muted);
+	stroke: none;
+}
+
+/* Words and numbers in a drawing. Each one sets its own size. */
+.nf__text {
+	font-family: var(--font-mono);
+	font-weight: 500;
+	fill: var(--muted);
+	text-anchor: middle;
+	dominant-baseline: central;
+}
+.nf__text--ink {
+	fill: var(--ink);
+}
+.nf__text--on {
+	fill: var(--accent);
+	font-weight: 700;
+}
+.nf__text--dark {
+	fill: var(--on-accent);
+	font-weight: 700;
+}
+.nf__text--bold {
+	font-weight: 700;
+}
+.nf__text--start {
+	text-anchor: start;
+}
+.nf__text--end {
+	text-anchor: end;
+}
+/* A number written on a line: the ground shows around it, so the line does not cross it out. */
+.nf__text--halo {
+	stroke: var(--bg);
+	stroke-width: 0.9em;
+	stroke-linejoin: round;
+	paint-order: stroke;
+}
+
+/* A drawing that can be clicked: a clear button lies over all of it. */
+.nf__stage {
+	position: relative;
+}
+.nf__drop {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: none;
+	cursor: crosshair;
+}
+.nf__drop:focus-visible {
+	outline: var(--focus-width) solid var(--accent);
+	outline-offset: var(--focus-offset);
+}
+
+/* Under a figure that plays: its readings on the left, and quiet buttons on the right. */
+.nf__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--space-4);
+}
+.nf__acts {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	margin-left: auto;
+}
+.nf__tab {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	font: var(--type-small);
+	cursor: pointer;
+}
+.nf__tab:focus-visible {
+	outline: var(--focus-width) solid var(--accent);
+	border-radius: var(--radius-sm);
+}
+@media (hover: hover) {
+	.nf__tab:hover {
+		color: var(--accent);
+	}
+}

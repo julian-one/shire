@@ -4,13 +4,14 @@
 	import SectionNav from '#lib/components/SectionNav.svelte';
 	import { hexPath, hexViewBox } from '#lib/types/hex.js';
 
-	// The empty cells behind the two projects.
+	// The empty cells behind the three projects. With the third project in a second row the comb is
+	// taller, so a row above or below the first is 42.76% of its height away.
 	const quietCells = [
 		{ left: '-50%', top: '0%', opacity: 0.5 },
 		{ left: '100%', top: '0%', opacity: 0.5 },
-		{ left: '25%', top: '-74.71%', opacity: 0.3 },
-		{ left: '75%', top: '-74.71%', opacity: 0.35 },
-		{ left: '75%', top: '74.71%', opacity: 0.45 }
+		{ left: '25%', top: '-42.76%', opacity: 0.3 },
+		{ left: '75%', top: '-42.76%', opacity: 0.35 },
+		{ left: '75%', top: '42.76%', opacity: 0.45 }
 	];
 
 	// The Game of Life drawn inside its project's hexagon: the board's size in cells, the size of
@@ -213,7 +214,164 @@
 				</p>
 			</div>
 		</a>
+		<a class="hex hex--link work work--below" href={resolve('/(public)/about/projects/neural')}>
+			<svg class="hex__svg" viewBox={hexViewBox} aria-hidden="true">
+				<defs>
+					<clipPath id="work-neural">
+						<path d={hexPath} />
+					</clipPath>
+				</defs>
+				<path class="hex__shape" d={hexPath} />
+				<g clip-path="url(#work-neural)">
+					<!-- A small network: four layers of neurons, and between them their links. The groups
+					     are numbered from left to right, so that a signal can pass through them in turn. -->
+					<g class="net-art">
+						<g class="net-art__nodes" style="--i: 0">
+							<circle cx="-12" cy="-18.9" r="1.3" />
+							<circle cx="-12" cy="-14.5" r="1.3" />
+							<circle cx="-12" cy="-10.1" r="1.3" />
+						</g>
+						<g class="net-art__links" style="--i: 1">
+							<path opacity="0.3" d="M-10.41 -19.34L-5.59 -20.66" />
+							<path opacity="0.9" d="M-10.41 -18.46L-5.59 -17.14" />
+							<path opacity="0.55" d="M-10.73 -17.85L-5.27 -13.35" />
+							<path opacity="0.55" d="M-11.03 -17.57L-4.97 -9.23" />
+							<path opacity="0.3" d="M-10.73 -15.55L-5.27 -20.05" />
+							<path opacity="0.9" d="M-10.41 -14.94L-5.59 -16.26" />
+							<path opacity="0.9" d="M-10.41 -14.06L-5.59 -12.74" />
+							<path opacity="0.55" d="M-10.73 -13.45L-5.27 -8.95" />
+							<path opacity="0.3" d="M-11.03 -11.43L-4.97 -19.77" />
+							<path opacity="0.55" d="M-10.73 -11.15L-5.27 -15.65" />
+							<path opacity="0.9" d="M-10.41 -10.54L-5.59 -11.86" />
+							<path opacity="0.3" d="M-10.41 -9.66L-5.59 -8.34" />
+						</g>
+						<g class="net-art__nodes" style="--i: 2">
+							<circle cx="-4" cy="-21.1" r="1.3" />
+							<circle cx="-4" cy="-16.7" r="1.3" />
+							<circle cx="-4" cy="-12.3" r="1.3" />
+							<circle cx="-4" cy="-7.9" r="1.3" />
+						</g>
+						<g class="net-art__links" style="--i: 3">
+							<path opacity="0.55" d="M-2.35 -21.10L2.35 -21.10" />
+							<path opacity="0.3" d="M-2.55 -20.30L2.55 -17.50" />
+							<path opacity="0.9" d="M-2.89 -19.88L2.89 -13.52" />
+							<path opacity="0.3" d="M-3.14 -19.69L3.14 -9.31" />
+							<path opacity="0.9" d="M-2.55 -17.50L2.55 -20.30" />
+							<path opacity="0.55" d="M-2.35 -16.70L2.35 -16.70" />
+							<path opacity="0.3" d="M-2.55 -15.90L2.55 -13.10" />
+							<path opacity="0.55" d="M-2.89 -15.48L2.89 -9.12" />
+							<path opacity="0.3" d="M-2.89 -13.52L2.89 -19.88" />
+							<path opacity="0.9" d="M-2.55 -13.10L2.55 -15.90" />
+							<path opacity="0.55" d="M-2.35 -12.30L2.35 -12.30" />
+							<path opacity="0.9" d="M-2.55 -11.50L2.55 -8.70" />
+							<path opacity="0.55" d="M-3.14 -9.31L3.14 -19.69" />
+							<path opacity="0.3" d="M-2.89 -9.12L2.89 -15.48" />
+							<path opacity="0.3" d="M-2.55 -8.70L2.55 -11.50" />
+							<path opacity="0.9" d="M-2.35 -7.90L2.35 -7.90" />
+						</g>
+						<g class="net-art__nodes" style="--i: 4">
+							<circle cx="4" cy="-21.1" r="1.3" />
+							<circle cx="4" cy="-16.7" r="1.3" />
+							<circle cx="4" cy="-12.3" r="1.3" />
+							<circle cx="4" cy="-7.9" r="1.3" />
+						</g>
+						<g class="net-art__links" style="--i: 5">
+							<path opacity="0.9" d="M5.45 -20.30L10.55 -17.50" />
+							<path opacity="0.3" d="M5.11 -19.88L10.89 -13.52" />
+							<path opacity="0.55" d="M5.65 -16.70L10.35 -16.70" />
+							<path opacity="0.9" d="M5.45 -15.90L10.55 -13.10" />
+							<path opacity="0.3" d="M5.45 -13.10L10.55 -15.90" />
+							<path opacity="0.55" d="M5.65 -12.30L10.35 -12.30" />
+							<path opacity="0.9" d="M5.11 -9.12L10.89 -15.48" />
+							<path opacity="0.3" d="M5.45 -8.70L10.55 -11.50" />
+						</g>
+						<g class="net-art__nodes" style="--i: 6">
+							<circle cx="12" cy="-16.7" r="1.3" />
+							<circle cx="12" cy="-12.3" r="1.3" />
+						</g>
+					</g>
+				</g>
+				<path class="work__edge" d={hexPath} />
+			</svg>
+			<div class="work__words">
+				<p class="statusline"><span>In progress</span><span>Neural networks</span></p>
+				<h2 class="work__title">How machines learn</h2>
+				<p class="work__text">Neural networks, from a single neuron to a network that learns.</p>
+			</div>
+		</a>
 	</div>
 
 	<SectionNav current="projects" />
 </div>
+
+<style>
+	/* The third project sits in the second row of the comb, between the two above it. */
+	@media (min-width: 48.01rem) {
+		.work--below {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: 50%;
+			margin-top: -14.66%;
+		}
+	}
+
+	/* The network in its hexagon. The strength of each line is a weight. While the project is
+	   hovered or focused, a signal passes through it, one layer after the other. */
+	.net-art {
+		fill: none;
+		stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+		stroke-width: var(--stroke);
+		stroke-linecap: round;
+	}
+	.net-art circle {
+		fill: transparent;
+	}
+	@media (hover: hover) {
+		.work:hover .net-art {
+			stroke: var(--ink);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.net-art {
+			transition: stroke var(--time-fade) ease-out;
+		}
+		.work:hover .net-art__links,
+		.work:focus-visible .net-art__links,
+		.work:hover .net-art__nodes,
+		.work:focus-visible .net-art__nodes {
+			animation: net-pass 2100ms ease-out calc(var(--i) * 150ms) infinite;
+		}
+		.work:hover .net-art__nodes circle,
+		.work:focus-visible .net-art__nodes circle {
+			animation: net-fire 2100ms ease-out calc(var(--i) * 150ms) infinite;
+		}
+	}
+	@keyframes net-pass {
+		0%,
+		45%,
+		100% {
+			stroke: var(--ink);
+		}
+		14% {
+			stroke: var(--accent);
+		}
+	}
+	@keyframes net-fire {
+		0%,
+		45%,
+		100% {
+			fill: transparent;
+		}
+		14% {
+			fill: var(--accent);
+		}
+	}
+	/* On a phone the whole cell is free for the art, so it is drawn larger and lower. */
+	@media (max-width: 48rem) {
+		.work .net-art {
+			translate: 0 9.5px;
+			scale: 1.2;
+			transform-origin: 0 -14.5px;
+		}
+	}
+</style>
