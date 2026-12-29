@@ -1,0 +1,68 @@
+/* The classes every figure on this page is drawn with. Inside a figure, sizes are in the units
+   of its own drawing and line widths are in pixels. Amber marks a newborn cell, or the cell the
+   text is about. */
+.lf {
+	display: grid;
+	gap: var(--space-3);
+	min-width: 0;
+	font-family: var(--font-mono);
+	color: var(--ink);
+}
+.lf__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 17rem;
+	overflow: visible;
+}
+
+/* The boards that play get more room. */
+.lf--board .lf__svg {
+	max-height: 26rem;
+}
+
+/* The lines between the cells. */
+.lf__grid {
+	fill: none;
+	stroke: var(--line);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+/* A live cell. A ghost is only an outline, so that what is around it or in it can be read. */
+.lf__cell {
+	fill: var(--ink);
+}
+.lf__cell--new {
+	fill: var(--accent);
+	filter: drop-shadow(var(--glow-cell));
+}
+.lf__cell--ghost {
+	fill: none;
+	stroke: var(--muted);
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+}
+.lf__cell--faint {
+	opacity: 0.6;
+}
+.lf__cell--region {
+	fill: var(--cell-lit);
+}
+
+/* Words and numbers in a drawing. Each one sets its own size. */
+.lf__text {
+	font-family: var(--font-mono);
+	font-weight: 500;
+	fill: var(--muted);
+	text-anchor: middle;
+	dominant-baseline: central;
+}
+.lf__text--on {
+	fill: var(--accent);
+	font-weight: 700;
+}
+.lf__text--dark {
+	fill: var(--on-accent);
+	font-weight: 700;
+}
