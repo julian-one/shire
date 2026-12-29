@@ -4,14 +4,13 @@
 	import SectionNav from '#lib/components/SectionNav.svelte';
 	import { hexPath, hexViewBox } from '#lib/types/hex.js';
 
-	// The empty cells behind the three projects. With the third project in a second row the comb is
-	// taller, so a row above or below the first is 42.76% of its height away.
+	// Decorative cells follow the spacing of the three rows.
 	const quietCells = [
 		{ left: '-50%', top: '0%', opacity: 0.5 },
 		{ left: '100%', top: '0%', opacity: 0.5 },
-		{ left: '25%', top: '-42.76%', opacity: 0.3 },
-		{ left: '75%', top: '-42.76%', opacity: 0.35 },
-		{ left: '75%', top: '42.76%', opacity: 0.45 }
+		{ left: '25%', top: '-29.95%', opacity: 0.3 },
+		{ left: '75%', top: '-29.95%', opacity: 0.35 },
+		{ left: '75%', top: '29.95%', opacity: 0.45 }
 	];
 
 	// The Game of Life drawn inside its project's hexagon: the board's size in cells, the size of
@@ -294,9 +293,66 @@
 				<path class="work__edge" d={hexPath} />
 			</svg>
 			<div class="work__words">
-				<p class="statusline"><span>In progress</span><span>Neural networks</span></p>
+				<p class="statusline"><span>2026</span><span>Neural networks</span></p>
 				<h2 class="work__title">How machines learn</h2>
 				<p class="work__text">Neural networks, from a single neuron to a network that learns.</p>
+			</div>
+		</a>
+		<a class="hex hex--link work work--last" href={resolve('/(public)/about/projects/convolution')}>
+			<svg class="hex__svg" viewBox={hexViewBox} aria-hidden="true">
+				<path
+					class="hex__shape"
+					d={hexPath}
+				/>{#each ['11111', '10000', '10000', '11110', '00001', '00001', '11110'] as row, y (y)}
+					{#each row.split('') as pixel, x (x)}
+						{#if pixel === '1'}<rect
+								x={-5 + x * 2}
+								y={-21 + y * 2}
+								width="1.8"
+								height="1.8"
+								fill="var(--ink)"
+							/>{/if}
+					{/each}{/each}
+				<rect
+					x="-6"
+					y="-18"
+					width="6"
+					height="6"
+					fill="none"
+					stroke="var(--accent)"
+					stroke-width=".45"
+				/><path class="work__edge" d={hexPath} />
+			</svg>
+			<div class="work__words">
+				<p class="statusline"><span>2026</span><span>Convolution</span></p>
+				<h2 class="work__title">How machines see</h2>
+				<p class="work__text">Move a handwritten digit and watch a filter find its edges.</p>
+			</div>
+		</a><a
+			class="hex hex--link work work--last"
+			href={resolve('/(public)/about/projects/decisions')}
+		>
+			<svg class="hex__svg" viewBox={hexViewBox} aria-hidden="true">
+				<path class="hex__shape" d={hexPath} />{#each [3, 5, 7, 6, 9, 5, 8, 4, 6] as height, i (i)}
+					<rect
+						x={-10 + i * 2.3}
+						y={-9 - height}
+						width="1.6"
+						{height}
+						fill={i < 5 ? 'var(--ink)' : 'var(--accent)'}
+					/>
+				{/each}
+				<path
+					d="M1.15 -21V-7"
+					stroke="var(--accent)"
+					stroke-width=".35"
+					stroke-dasharray="1 .6"
+				/><path class="work__edge" d={hexPath} />
+			</svg>
+			<div class="work__words">
+				<p class="statusline"><span>2026</span><span>Classification</span></p>
+				<h2 class="work__title">How machines decide</h2>
+				<p class="work__text">Choose a cutoff and count the cost of a wrong call.</p>
 			</div>
 		</a>
 	</div>
@@ -307,6 +363,9 @@
 <style>
 	/* The third project sits in the second row of the comb, between the two above it. */
 	@media (min-width: 48.01rem) {
+		.work--last {
+			margin-top: -29.32%;
+		}
 		.work--below {
 			grid-column: 1 / -1;
 			justify-self: center;
