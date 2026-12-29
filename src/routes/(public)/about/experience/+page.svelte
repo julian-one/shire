@@ -12,6 +12,8 @@
 		logo: string;
 		// A logo that is taller than it is wide is drawn narrower, so that it fits its cell.
 		tallLogo: boolean;
+		// How much of its cell the logo fills, for one that looks too large at the usual 70%.
+		logoWidth?: string;
 	};
 
 	// Newest first.
@@ -32,7 +34,8 @@
 			text: 'Telecommunications provider building customer apps for retail wireless.',
 			details: ['February 2022 to November 2023', 'Denver, CO'],
 			logo: asset('experience/dish.svg'),
-			tallLogo: false
+			tallLogo: false,
+			logoWidth: '64%'
 		},
 		{
 			kind: 'Education',
@@ -57,7 +60,8 @@
 			organization: 'Pitzer College',
 			details: ['August 2013 to May 2017', 'Claremont, CA'],
 			logo: asset('experience/pitzer.svg'),
-			tallLogo: false
+			tallLogo: false,
+			logoWidth: '64%'
 		}
 	];
 
@@ -150,7 +154,13 @@
 						<path class="hex__shape" d={hexPath} />
 					</svg>
 					<span class="hex__in">
-						<img class="path__logo" class:path__logo--tall={stop.tallLogo} src={stop.logo} alt="" />
+						<img
+							class="path__logo"
+							class:path__logo--tall={stop.tallLogo}
+							style:width={stop.logoWidth}
+							src={stop.logo}
+							alt=""
+						/>
 					</span>
 				</div>
 				<div class="path__words">
