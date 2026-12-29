@@ -159,21 +159,14 @@ class LifeStore {
 	}
 
 	private advance(): void {
-		const aliveBefore: boolean[] = [];
-		for (let row = 0; row < rows; row++) {
-			for (let col = 0; col < cols; col++) {
-				aliveBefore.push(this.grid.isAlive(col, row));
-			}
-		}
-
 		this.grid.nextGeneration();
 
 		const cells: LiveCell[] = [];
 		for (let row = 0; row < rows; row++) {
 			for (let col = 0; col < cols; col++) {
 				if (this.grid.isAlive(col, row)) {
-					const wasAlive = aliveBefore[row * cols + col];
-					cells.push({ x: col * cellSize, y: row * cellSize, isNew: !wasAlive });
+					const isNew = this.grid.isNewborn(col, row);
+					cells.push({ x: col * cellSize, y: row * cellSize, isNew });
 				}
 			}
 		}
