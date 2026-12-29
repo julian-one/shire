@@ -176,7 +176,7 @@
 					<span>Featured</span><span>2026</span><span>TypeScript</span><span>npm package</span>
 				</p>
 				<h2 class="work__title">Game of Life</h2>
-				<p class="work__text">Conway's Game of Life, animated in the terminal or on a canvas.</p>
+				<p class="work__text">Conway's Game of Life, animated on a canvas.</p>
 			</div>
 		</a>
 		<a class="hex hex--link work" href={resolve('/(public)/about/projects/mlb')}>
