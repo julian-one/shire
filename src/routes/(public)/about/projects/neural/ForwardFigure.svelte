@@ -58,7 +58,7 @@
 </script>
 
 <script lang="ts">
-	import FigureControls from './FigureControls.svelte';
+	import FigureControls from '#lib/components/FigureControls.svelte';
 	import Five from './Five.svelte';
 
 	type Props = {

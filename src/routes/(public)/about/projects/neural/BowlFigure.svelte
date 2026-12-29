@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import FigureControls from './FigureControls.svelte';
+	import FigureControls from '#lib/components/FigureControls.svelte';
 
 	type Props = {
 		// A race between two walks from the same start: a careful one and a quick, unsteady one.

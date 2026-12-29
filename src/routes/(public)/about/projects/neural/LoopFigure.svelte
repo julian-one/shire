@@ -1,6 +1,6 @@
 <script lang="ts">
+	import FigureControls from '#lib/components/FigureControls.svelte';
 	import Arrow from './Arrow.svelte';
-	import FigureControls from './FigureControls.svelte';
 
 	// The five steps of training, in a ring. Each is a box: where its middle is, and half its
 	// width.
