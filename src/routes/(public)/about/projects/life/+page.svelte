@@ -136,14 +136,12 @@ expect(populations.length).toBe(4);`;
 			<h1 class="display">Game of Life</h1>
 			<p class="heading-sm">Four rules, a grid, and the small TypeScript package that runs them.</p>
 			<p>
-				There is no video here and no animation script. Every frame is worked out from the one
-				before it. You choose a starting pattern and then watch. This one is the Gosper glider gun.
+				Each frame grows from the one before it. The simulation starts with random cells and adds a
+				few more each generation.
 			</p>
-			<p class="note">
-				Click or tap the board to send in a glider of your own. Reset brings the gun back.
-			</p>
+			<p class="note">Pause to study a pattern or reset to try a new starting grid.</p>
 		</div>
-		<BoardFigure start="gun" />
+		<BoardFigure />
 	</div>
 
 	<nav class="toc" aria-label="On this page">
@@ -244,8 +242,8 @@ expect(populations.length).toBe(4);`;
 		<div class="pair">
 			<div class="pair__words">
 				<p>
-					<strong>Birth.</strong> An empty cell with exactly three live neighbors comes to life. It is
-					amber for one generation.
+					<strong>Birth.</strong> An empty cell with exactly three live neighbors comes to life. The diagram
+					marks it in amber.
 				</p>
 			</div>
 			<RulesFigure rule="birth" />
@@ -666,7 +664,7 @@ rows = Math.ceil( 720 / 12) = 60   <span class="comment">// exactly 60</span></c
 					always happening. This board does the same, a little slower.
 				</p>
 			</div>
-			<BoardFigure start="random" />
+			<BoardFigure />
 		</div>
 		<div class="pair pair--code">
 			<div class="pair__words">
@@ -680,7 +678,7 @@ rows = Math.ceil( 720 / 12) = 60   <span class="comment">// exactly 60</span></c
 				</p>
 				<p>
 					<strong>Spot the newborn.</strong> When you draw, <code>grid.isNewborn(col, row)</code> tells
-					you which cells were just born. This site shows them in amber.
+					you which cells were just born. The rule diagrams above mark newborn cells in amber.
 				</p>
 			</div>
 			<Code code={setUpCode} />

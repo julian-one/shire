@@ -16,11 +16,6 @@
 	overflow: visible;
 }
 
-/* The boards that play get more room. */
-.lf--board .lf__svg {
-	max-height: 26rem;
-}
-
 /* The lines between the cells. */
 .lf__grid {
 	fill: none;
