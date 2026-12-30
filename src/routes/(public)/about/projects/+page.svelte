@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Grid } from '@julianone/gol';
+	import BoardFigure from './life/BoardFigure.svelte';
 	import SectionNav from '#lib/components/SectionNav.svelte';
-	import { hexPath, hexViewBox } from '#lib/types/hex.js';
+	import { hexBounds, hexPath, hexViewBox } from '#lib/types/hex.js';
+
+	// Give the canvas enough CSS pixels for the package to draw within the SVG.
+	const pixelsPerUnit = 10;
 
 	// Decorative cells follow the spacing of the three rows.
 	const quietCells = [
@@ -12,108 +15,6 @@
 		{ left: '75%', top: '-29.95%', opacity: 0.35 },
 		{ left: '75%', top: '29.95%', opacity: 0.45 }
 	];
-
-	// The Game of Life drawn inside its project's hexagon: the board's size in cells, the size of
-	// one cell in the hexagon's own units, and where the board's top left corner sits.
-	const cols = 26;
-	const rows = 30;
-	const cellSize = 1.7;
-	const boardX = -22.1;
-	const boardY = -30.5;
-
-	// The live cells it starts from, counted along each row in turn.
-	const startingCells = [
-		1, 2, 3, 7, 18, 22, 23, 24, 26, 33, 35, 42, 44, 51, 52, 53, 58, 71, 76, 77, 84, 87, 94, 97, 104,
-		105, 111, 115, 116, 117, 118, 122, 128, 129, 130, 131, 135, 136, 137, 139, 140, 141, 144, 145,
-		146, 148, 149, 150, 154, 155, 156, 159, 160, 162, 165, 172, 175, 177, 178, 181, 185, 192, 194,
-		195, 197, 204, 211, 218, 219, 222, 223, 230, 238, 242, 251, 255, 268, 277, 290, 307, 317, 321,
-		328, 332, 347, 348, 353, 354, 369, 373, 374, 379, 380, 384, 394, 399, 406, 411, 446, 447, 451,
-		458, 462, 463, 471, 477, 484, 490, 497, 503, 506, 507, 510, 516, 524, 531, 534, 541, 551, 552,
-		554, 557, 558, 559, 560, 563, 565, 566, 584, 585, 605, 606, 607, 614, 615, 616, 632, 641, 686,
-		691, 705, 713, 716, 724, 730, 732, 737, 739, 742, 744, 749, 751, 755, 758, 775, 778
-	];
-
-	const grid = new Grid(cols, rows);
-	for (const index of startingCells) {
-		grid.setAlive(index % cols, Math.floor(index / cols), true);
-	}
-
-	// The cells that were already alive, and those born in this generation, each as one path.
-	let livePath = $state('');
-	let newPath = $state('');
-
-	// Draws the grid. A cell that was not alive before this generation is new.
-	function draw(aliveBefore: boolean[]) {
-		let live = '';
-		let born = '';
-		for (let row = 0; row < rows; row++) {
-			for (let col = 0; col < cols; col++) {
-				if (grid.isAlive(col, row)) {
-					const x = (boardX + (col + 0.12) * cellSize).toFixed(2);
-					const y = (boardY + (row + 0.12) * cellSize).toFixed(2);
-					const square = `M${x} ${y}h1.29v1.29h-1.29z`;
-					if (aliveBefore[row * cols + col]) {
-						live += square;
-					} else {
-						born += square;
-					}
-				}
-			}
-		}
-		livePath = live;
-		newPath = born;
-	}
-
-	function readCells(): boolean[] {
-		const cells: boolean[] = [];
-		for (let row = 0; row < rows; row++) {
-			for (let col = 0; col < cols; col++) {
-				cells.push(grid.isAlive(col, row));
-			}
-		}
-		return cells;
-	}
-
-	draw(readCells());
-
-	let timer: ReturnType<typeof setInterval> | undefined;
-	let generationsLeft = 0;
-
-	function stop() {
-		clearInterval(timer);
-		timer = undefined;
-	}
-
-	// Plays this many generations. It waits while the tab is hidden, and with reduced motion it
-	// does not play.
-	function play(generations: number) {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			return;
-		}
-		generationsLeft = generations;
-		if (timer !== undefined) {
-			return;
-		}
-		timer = setInterval(() => {
-			if (document.hidden) {
-				return;
-			}
-			const aliveBefore = readCells();
-			grid.nextGeneration();
-			draw(aliveBefore);
-			generationsLeft -= 1;
-			if (generationsLeft <= 0) {
-				stop();
-			}
-		}, 400);
-	}
-
-	// The game plays for a few generations when the page opens, then whenever its project is
-	// hovered or focused.
-	function playOnArrival() {
-		play(10);
-		return stop;
-	}
 </script>
 
 <svelte:head>
@@ -143,19 +44,7 @@
 				</div>
 			{/each}
 		</div>
-		<a
-			class="hex hex--link work"
-			href={resolve('/(public)/about/projects/life')}
-			onmouseenter={() => {
-				play(Infinity);
-			}}
-			onmouseleave={stop}
-			onfocus={() => {
-				play(Infinity);
-			}}
-			onblur={stop}
-			{@attach playOnArrival}
-		>
+		<a class="hex hex--link work" href={resolve('/(public)/about/projects/life')}>
 			<svg class="hex__svg" viewBox={hexViewBox} aria-hidden="true">
 				<defs>
 					<clipPath id="work-life">
@@ -164,10 +53,16 @@
 				</defs>
 				<path class="hex__shape" d={hexPath} />
 				<g clip-path="url(#work-life)">
-					<g class="work__art">
-						<path class="life-art__live" d={livePath} />
-						<path class="life-art__new" d={newPath} />
-					</g>
+					<foreignObject
+						class="work__art"
+						x={hexBounds.x * pixelsPerUnit}
+						y={hexBounds.y * pixelsPerUnit}
+						width={hexBounds.width * pixelsPerUnit}
+						height={hexBounds.height * pixelsPerUnit}
+						transform="scale({1 / pixelsPerUnit})"
+					>
+						<BoardFigure preview />
+					</foreignObject>
 				</g>
 				<path class="work__edge" d={hexPath} />
 			</svg>
