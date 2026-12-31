@@ -34,4 +34,3 @@
 ## Responsiveness
 
 - Every view must work on phone, tablet, and desktop.
-

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import FigureControls from './FigureControls.svelte';
+	import FigureControls from '#lib/components/FigureControls.svelte';
 
 	// Where the ball starts, from 0 at the left end of the hill to 10 at the right. Each time it
 	// has settled, it starts again from the next one.

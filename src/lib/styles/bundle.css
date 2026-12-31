@@ -315,14 +315,10 @@ textarea.field__input { min-height:7rem; resize:vertical; }
 .work .hex__shape { stroke:none; }
 .work:focus-visible .work__edge { stroke-width:4px; }
 .work:focus-visible .hex__shape { stroke-width:0; }
-.life-art__live { fill:color-mix(in srgb,var(--ink) 38%,transparent); }
-.life-art__new { fill:var(--accent); }
 .ball-art { fill:none; stroke:color-mix(in srgb,var(--ink) 45%,transparent); stroke-width:var(--stroke); stroke-linecap:round; stroke-linejoin:round; }
 @media (hover: hover) {
   .work:hover { color:var(--ink); }
   .work:hover .hex__shape { fill:var(--cell-lit); }
-  .work:hover .life-art__live { fill:var(--accent); }
-  .work:hover .life-art__new { fill:var(--ink); }
   .work:hover .ball-art { stroke:var(--ink); }
   .work:hover .ball-art__stitch { stroke:var(--accent); }
 }
@@ -373,7 +369,6 @@ textarea.field__input { min-height:7rem; resize:vertical; }
 .cloud__services span { font:var(--type-caption); color:var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .tech__comb .hex { transition:opacity var(--time-fade) ease-out; }
-  .life-art__live { transition:fill var(--time-fade) ease-out; }
   .ball-art { transition:stroke var(--time-fade) ease-out; }
 }
 

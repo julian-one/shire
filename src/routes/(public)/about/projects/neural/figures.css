@@ -176,38 +176,3 @@
 	outline: var(--focus-width) solid var(--accent);
 	outline-offset: var(--focus-offset);
 }
-
-/* Under a figure that plays: its readings on the left, and quiet buttons on the right. */
-.nf__bar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0 var(--space-4);
-}
-.nf__acts {
-	display: flex;
-	align-items: center;
-	gap: var(--space-4);
-	margin-left: auto;
-}
-.nf__tab {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-2);
-	min-height: 2.75rem;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--muted);
-	font: var(--type-small);
-	cursor: pointer;
-}
-.nf__tab:focus-visible {
-	outline: var(--focus-width) solid var(--accent);
-	border-radius: var(--radius-sm);
-}
-@media (hover: hover) {
-	.nf__tab:hover {
-		color: var(--accent);
-	}
-}

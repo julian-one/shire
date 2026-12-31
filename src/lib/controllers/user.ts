@@ -1,4 +1,4 @@
-import Moria from '#lib/moria.js';
+import Moria from '#lib/controllers/moria.js';
 import type { User } from '#lib/types/user.js';
 
 class UserController {

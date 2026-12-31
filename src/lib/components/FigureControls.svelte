@@ -13,11 +13,11 @@
 	let { running = $bindable(), onreset, children }: Props = $props();
 </script>
 
-<div class="nf__bar">
+<div class="bar">
 	<p class="statusline">{@render children()}</p>
-	<span class="nf__acts">
+	<span class="actions">
 		{#if onreset}
-			<button class="nf__tab" type="button" onclick={onreset}>
+			<button class="action" type="button" onclick={onreset}>
 				<svg class="icon" viewBox="0 0 256 256" aria-hidden="true">
 					<path
 						d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"
@@ -27,7 +27,7 @@
 			</button>
 		{/if}
 		<button
-			class="nf__tab"
+			class="action"
 			type="button"
 			onclick={() => {
 				running = !running;
@@ -51,3 +51,43 @@
 		</button>
 	</span>
 </div>
+
+<style>
+	/* Under a figure that plays: its readings on the left, and quiet buttons on the right. */
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 var(--space-4);
+	}
+	.statusline {
+		margin: 0;
+	}
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		margin-left: auto;
+	}
+	.action {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 2.75rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--muted);
+		font: var(--type-small);
+		cursor: pointer;
+	}
+	.action:focus-visible {
+		outline: var(--focus-width) solid var(--accent);
+		border-radius: var(--radius-sm);
+	}
+	@media (hover: hover) {
+		.action:hover {
+			color: var(--accent);
+		}
+	}
+</style>

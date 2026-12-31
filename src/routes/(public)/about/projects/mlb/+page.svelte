@@ -1,7 +1,7 @@
 <svelte:head>
-	<title>MLB · julian-one</title>
+	<title>MLB Stats API · julian-one</title>
 </svelte:head>
 
 <div class="page">
-	<h1 class="visually-hidden">MLB</h1>
+	<h1 class="visually-hidden">MLB Stats API</h1>
 </div>
